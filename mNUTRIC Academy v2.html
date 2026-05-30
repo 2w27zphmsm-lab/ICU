@@ -1,0 +1,1611 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="author" content="Mujtaba Sabah, Nutritionist">
+<title>mNUTRIC Academy — منصة التدريب التفاعلية</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&family=Cairo:wght@400;600;700;800&family=Playfair+Display:ital,wght@0,700;0,800;1,700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --c0:#04080f;--c1:#080e1c;--c2:#0c1426;--c3:#111c33;--c4:#18263d;--c5:#1f3050;
+  --t6:#0369a1;--t5:#0ea5e9;--t4:#38bdf8;--t3:#7dd3fc;--t2:#bae6fd;--t1:#e0f2fe;
+  --g5:#d97706;--g4:#f59e0b;--g3:#fbbf24;--g2:#fde68a;--g1:#fef3c7;
+  --r5:#e11d48;--r4:#f43f5e;--r3:#fb7185;--r2:#fecdd3;--r1:#fff1f2;
+  --n5:#22c55e;--n4:#4ade80;--n2:#bbf7d0;--n1:#f0fdf4;
+  --b5:#6366f1;--b4:#818cf8;--b2:#c7d2fe;--b1:#eef2ff;
+  --s9:#0f172a;--s8:#1e293b;--s7:#334155;--s6:#475569;--s5:#64748b;
+  --s4:#94a3b8;--s3:#cbd5e1;--s2:#e2e8f0;--s1:#f1f5f9;--s0:#f8fafc;
+  --w:#fff;
+  --fa:'Tajawal','Cairo',sans-serif;
+  --fd:'Playfair Display',Georgia,serif;
+  --fm:'DM Mono',monospace;
+  --r4x:4px;--r8:8px;--r12:12px;--r16:16px;--r20:20px;--r24:24px;--r32:32px;
+  --ease:cubic-bezier(.4,0,.2,1);
+  --spring:cubic-bezier(.34,1.56,.64,1);
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;font-size:15px;-webkit-font-smoothing:antialiased}
+body{font-family:var(--fa);background:var(--s1);color:var(--s9);line-height:1.75;overflow-x:hidden}
+::-webkit-scrollbar{width:5px;height:5px}
+::-webkit-scrollbar-thumb{background:var(--t4);border-radius:10px}
+::-webkit-scrollbar-track{background:transparent}
+
+/* ── TOP BAR ── */
+#topbar{
+  position:fixed;top:0;left:0;right:0;z-index:1000;height:54px;
+  background:rgba(4,8,15,.94);backdrop-filter:blur(20px) saturate(200%);
+  border-bottom:1px solid rgba(14,165,233,.1);
+  display:flex;align-items:center;padding:0 20px;gap:14px;
+}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand-icon{
+  width:32px;height:32px;border-radius:9px;flex-shrink:0;
+  background:linear-gradient(135deg,var(--t6),var(--t4));
+  display:flex;align-items:center;justify-content:center;font-size:16px;
+  box-shadow:0 0 18px rgba(14,165,233,.35);
+}
+.brand-text{font-family:var(--fd);font-size:15px;font-weight:700;color:#fff;letter-spacing:.2px}
+.brand-sub{font-size:9.5px;color:rgba(255,255,255,.3);display:block;line-height:1.2;font-family:var(--fa)}
+.topbar-gap{flex:1}
+.topbar-actions{display:flex;align-items:center;gap:6px}
+.tbtn{
+  background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);
+  color:rgba(255,255,255,.55);padding:6px 13px;border-radius:100px;
+  font-size:11.5px;cursor:pointer;font-family:var(--fa);
+  transition:all .15s var(--ease);white-space:nowrap;
+}
+.tbtn:hover{background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.2)}
+.tbtn-accent{
+  background:linear-gradient(135deg,var(--t6),var(--t5));color:#fff;
+  border-color:transparent;box-shadow:0 0 16px rgba(14,165,233,.3);
+}
+.tbtn-accent:hover{background:linear-gradient(135deg,var(--t5),var(--t4));box-shadow:0 0 24px rgba(14,165,233,.4)}
+.progress-rail{position:fixed;top:54px;left:0;right:0;z-index:999;height:2px;background:rgba(255,255,255,.04)}
+.progress-car{height:100%;background:linear-gradient(90deg,var(--t5),var(--t3),var(--g3));transition:width .2s;width:0;box-shadow:0 0 8px rgba(14,165,233,.5)}
+
+/* ── SIDEBAR ── */
+#sidebar{
+  position:fixed;top:56px;right:0;bottom:0;width:244px;
+  background:var(--c1);border-left:1px solid rgba(14,165,233,.07);
+  overflow-y:auto;z-index:900;transition:transform .35s var(--ease);
+}
+#sidebar.off{transform:translateX(244px)}
+.sb-sec{
+  padding:18px 12px 5px;font-size:9px;font-weight:700;letter-spacing:2.5px;
+  text-transform:uppercase;color:rgba(255,255,255,.18);font-family:var(--fm);
+}
+.sb-item{
+  display:flex;align-items:center;gap:10px;padding:8px 12px;
+  color:rgba(255,255,255,.42);cursor:pointer;font-size:12.5px;
+  transition:all .15s var(--ease);margin:1px 6px;border-radius:var(--r8);
+  text-decoration:none;position:relative;user-select:none;
+}
+.sb-item:hover{background:rgba(255,255,255,.05);color:rgba(255,255,255,.8)}
+.sb-item.on{background:rgba(14,165,233,.1);color:var(--t3)}
+.sb-item.on::before{
+  content:'';position:absolute;right:0;top:20%;bottom:20%;
+  width:2.5px;background:var(--t4);border-radius:2px;
+  box-shadow:0 0 8px var(--t4);
+}
+.sb-ico{
+  width:26px;height:26px;border-radius:7px;background:rgba(255,255,255,.05);
+  display:flex;align-items:center;justify-content:center;font-size:13px;flex-shrink:0;
+}
+.sb-item.on .sb-ico{background:rgba(14,165,233,.15)}
+.sb-tag{
+  margin-right:auto;font-size:9px;font-weight:700;padding:2px 7px;
+  border-radius:100px;background:rgba(14,165,233,.15);color:var(--t3);
+  font-family:var(--fm);
+}
+
+/* ── MAIN ── */
+#main{margin-right:244px;margin-top:56px;transition:margin .35s var(--ease);min-height:calc(100vh - 56px)}
+#main.wide{margin-right:0}
+
+/* ── TAB BAR ── */
+.tabbar{
+  background:var(--w);border-bottom:1px solid var(--s2);
+  display:flex;align-items:center;padding:0 28px;overflow-x:auto;
+  position:sticky;top:54px;z-index:50;box-shadow:0 1px 3px rgba(0,0,0,.05);
+}
+.tabbar::-webkit-scrollbar{display:none}
+.tabbtn{
+  padding:13px 16px;font-size:12.5px;font-weight:600;color:var(--s5);
+  cursor:pointer;background:none;border:none;border-bottom:2.5px solid transparent;
+  white-space:nowrap;transition:all .15s var(--ease);font-family:var(--fa);
+}
+.tabbtn:hover{color:var(--t6)}
+.tabbtn.on{color:var(--t5);border-bottom-color:var(--t5)}
+
+/* ── SECTIONS ── */
+.sec{display:none}
+.sec.on{display:block;animation:secIn .3s var(--ease) both}
+@keyframes secIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+
+/* ── HERO ── */
+.hero{
+  background:var(--c1);position:relative;overflow:hidden;
+  padding:60px 48px 76px;
+}
+.hero-grid-bg{
+  position:absolute;inset:0;
+  background-image:linear-gradient(rgba(255,255,255,.018) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.018) 1px,transparent 1px);
+  background-size:44px 44px;pointer-events:none;
+}
+.hero-glow1{
+  position:absolute;top:-100px;right:-50px;width:500px;height:400px;
+  background:radial-gradient(ellipse,rgba(14,165,233,.07) 0%,transparent 70%);
+  pointer-events:none;
+}
+.hero-glow2{
+  position:absolute;bottom:-80px;left:100px;width:350px;height:300px;
+  background:radial-gradient(ellipse,rgba(245,158,11,.04) 0%,transparent 70%);
+  pointer-events:none;
+}
+.hero-live{
+  display:inline-flex;align-items:center;gap:8px;
+  background:rgba(14,165,233,.08);border:1px solid rgba(14,165,233,.18);
+  border-radius:100px;padding:5px 14px 5px 7px;margin-bottom:24px;
+  position:relative;z-index:1;
+}
+.live-dot{
+  width:20px;height:20px;border-radius:50%;background:rgba(14,165,233,.12);
+  display:flex;align-items:center;justify-content:center;
+}
+.live-dot::after{
+  content:'';width:7px;height:7px;background:var(--t4);border-radius:50%;
+  animation:ldot 2.2s ease infinite;
+}
+@keyframes ldot{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.65)}}
+.live-text{font-size:11px;color:var(--t3);font-weight:600;letter-spacing:.5px}
+.hero-eyebrow{
+  font-size:10px;font-weight:600;letter-spacing:3px;text-transform:uppercase;
+  color:var(--t5);margin-bottom:10px;font-family:var(--fm);
+  position:relative;z-index:1;
+}
+.hero-h1{
+  font-family:var(--fd);font-size:54px;font-weight:800;color:#fff;
+  line-height:1.05;letter-spacing:-1.5px;margin-bottom:6px;
+  position:relative;z-index:1;
+}
+.hero-h1 em{
+  font-style:normal;
+  background:linear-gradient(135deg,var(--t4),var(--t3));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.hero-ar{
+  font-size:19px;color:rgba(255,255,255,.38);margin-bottom:18px;
+  font-weight:300;position:relative;z-index:1;
+}
+.hero-desc{
+  font-size:14px;color:rgba(255,255,255,.38);max-width:480px;
+  line-height:1.8;margin-bottom:32px;position:relative;z-index:1;
+}
+.hero-cta{display:flex;gap:10px;flex-wrap:wrap;position:relative;z-index:1}
+.hero-stats{
+  display:flex;margin-top:48px;max-width:540px;
+  background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.05);
+  border-radius:var(--r20);overflow:hidden;position:relative;z-index:1;
+  backdrop-filter:blur(10px);
+}
+.hs{flex:1;padding:18px;text-align:center;border-left:1px solid rgba(255,255,255,.04)}
+.hs:last-child{border:none}
+.hs-val{font-family:var(--fd);font-size:24px;font-weight:800;color:var(--t4);display:block;line-height:1;margin-bottom:5px}
+.hs-lbl{font-size:10px;color:rgba(255,255,255,.28);line-height:1.4}
+
+/* ── BUTTONS ── */
+.btn{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:10px 20px;border-radius:var(--r12);font-size:13px;font-weight:700;
+  cursor:pointer;font-family:var(--fa);border:none;text-decoration:none;
+  transition:all .2s var(--ease);
+}
+.btn-teal{
+  background:linear-gradient(135deg,var(--t6),var(--t5));color:#fff;
+  box-shadow:0 4px 20px rgba(14,165,233,.28),0 1px 3px rgba(0,0,0,.2);
+}
+.btn-teal:hover{background:linear-gradient(135deg,var(--t5),var(--t4));transform:translateY(-2px);box-shadow:0 8px 28px rgba(14,165,233,.38)}
+.btn-teal:active{transform:translateY(0)}
+.btn-ghost{
+  background:rgba(255,255,255,.06);color:rgba(255,255,255,.7);
+  border:1px solid rgba(255,255,255,.12);
+}
+.btn-ghost:hover{background:rgba(255,255,255,.1);color:#fff}
+.btn-outline{
+  background:transparent;color:var(--t6);
+  border:1.5px solid var(--t5);
+}
+.btn-outline:hover{background:var(--t1);transform:translateY(-1px)}
+
+/* ── SECTION WRAPPER ── */
+.wrap{padding:40px 48px}
+.eyebrow{
+  font-size:9.5px;letter-spacing:3px;text-transform:uppercase;
+  color:var(--t6);font-weight:700;font-family:var(--fm);margin-bottom:6px;
+  display:flex;align-items:center;gap:12px;
+}
+.eyebrow::after{content:'';flex:1;max-width:50px;height:1px;background:linear-gradient(90deg,var(--t5),transparent)}
+.sec-title{font-size:27px;font-weight:800;color:var(--c1);line-height:1.2;margin-bottom:8px;letter-spacing:-.4px}
+.sec-sub{font-size:13.5px;color:var(--s6);line-height:1.7;margin-bottom:28px}
+.rule{border:none;height:1px;background:linear-gradient(90deg,transparent,var(--t2),transparent);margin:28px 0;opacity:.35}
+
+/* ── STAT CARDS ── */
+.stat-row{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:13px;margin:22px 0}
+.sc{
+  background:linear-gradient(150deg,var(--c2),var(--c3));
+  border-radius:var(--r16);padding:20px 16px;text-align:center;
+  border:1px solid rgba(255,255,255,.04);
+  box-shadow:0 4px 16px rgba(0,0,0,.2),inset 0 1px 0 rgba(255,255,255,.04);
+  transition:transform .2s var(--ease);position:relative;overflow:hidden;
+}
+.sc::before{content:'';position:absolute;top:0;left:0;right:0;height:2px}
+.sc.teal::before{background:linear-gradient(90deg,var(--t6),var(--t3))}
+.sc.gold::before{background:linear-gradient(90deg,var(--g5),var(--g3))}
+.sc.red::before{background:linear-gradient(90deg,#9f1239,var(--r3))}
+.sc.blue::before{background:linear-gradient(90deg,#4338ca,var(--b4))}
+.sc:hover{transform:translateY(-3px)}
+.sc-val{font-family:var(--fd);font-size:28px;font-weight:800;display:block;line-height:1;margin-bottom:6px}
+.sc.teal .sc-val{color:var(--t3)}
+.sc.gold .sc-val{color:var(--g2)}
+.sc.red .sc-val{color:var(--r3)}
+.sc.blue .sc-val{color:var(--b4)}
+.sc-lbl{font-size:10.5px;color:rgba(255,255,255,.32);line-height:1.45}
+
+/* ── CARDS ── */
+.card-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(255px,1fr));gap:16px;margin:18px 0}
+.card{
+  background:var(--w);border-radius:var(--r16);border:1px solid var(--s2);
+  overflow:hidden;transition:all .2s var(--ease);
+  box-shadow:0 1px 4px rgba(0,0,0,.06);
+}
+.card:hover{transform:translateY(-4px);box-shadow:0 12px 32px rgba(0,0,0,.1);border-color:rgba(14,165,233,.22)}
+.card-stripe{height:3px}
+.cs-t{background:linear-gradient(90deg,var(--t6),var(--t4))}
+.cs-g{background:linear-gradient(90deg,var(--g5),var(--g3))}
+.cs-r{background:linear-gradient(90deg,#9f1239,var(--r3))}
+.cs-b{background:linear-gradient(90deg,#4338ca,var(--b4))}
+.cs-n{background:linear-gradient(90deg,#065f46,var(--n4))}
+.card-body{padding:20px}
+.card-ico{width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:19px;margin-bottom:12px}
+.ci-t{background:rgba(14,165,233,.1)}
+.ci-g{background:rgba(245,158,11,.1)}
+.ci-r{background:rgba(244,63,94,.1)}
+.ci-b{background:rgba(99,102,241,.1)}
+.ci-n{background:rgba(34,197,94,.1)}
+.card-title{font-size:14.5px;font-weight:800;color:var(--c1);margin-bottom:6px}
+.card-text{font-size:12.5px;color:var(--s6);line-height:1.7}
+
+/* ── CALLOUTS ── */
+.cl{border-radius:var(--r12);padding:16px 18px;margin:18px 0;display:flex;gap:12px;align-items:flex-start;border:1px solid}
+.cl-ico{font-size:17px;flex-shrink:0;margin-top:1px}
+.cl-title{font-weight:800;font-size:12.5px;margin-bottom:4px}
+.cl-text{font-size:12px;line-height:1.75}
+.c-inf{background:#eff6ff;border-color:#bfdbfe}
+.c-inf .cl-title{color:#1d4ed8}.c-inf .cl-text{color:#1e40af}
+.c-warn{background:#fffbeb;border-color:#fde68a}
+.c-warn .cl-title{color:#92400e}.c-warn .cl-text{color:#78350f}
+.c-dng{background:#fff1f2;border-color:#fecdd3}
+.c-dng .cl-title{color:#be123c}.c-dng .cl-text{color:#9f1239}
+.c-ok{background:#f0fdf4;border-color:#bbf7d0}
+.c-ok .cl-title{color:#15803d}.c-ok .cl-text{color:#166534}
+.c-teal{background:var(--t1);border-color:var(--t2)}
+.c-teal .cl-title{color:var(--t6)}.c-teal .cl-text{color:#0369a1}
+
+/* ── PEARL ── */
+.pearl{
+  background:linear-gradient(135deg,#fefce8,#fef9c3);
+  border:1px solid var(--g2);border-radius:var(--r12);
+  padding:16px 18px;margin:18px 0;display:flex;gap:12px;align-items:flex-start;
+  box-shadow:0 2px 10px rgba(245,158,11,.1);
+}
+.pearl-ico{font-size:19px;flex-shrink:0}
+.pearl-title{font-size:11px;font-weight:800;color:var(--g5);margin-bottom:4px;letter-spacing:.5px}
+.pearl-text{font-size:12.5px;color:#78350f;line-height:1.75}
+
+/* ── TABLES ── */
+.tbl{overflow-x:auto;margin:16px 0;border-radius:var(--r16);overflow:hidden;box-shadow:0 1px 4px rgba(0,0,0,.07);border:1px solid var(--s2)}
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+thead tr{background:var(--c2)}
+thead th{padding:12px 14px;text-align:center;font-weight:700;color:rgba(255,255,255,.75);font-size:11.5px;letter-spacing:.3px}
+tbody tr{background:var(--w);transition:background .12s}
+tbody tr:nth-child(even){background:var(--s0)}
+tbody tr:hover{background:var(--t1)}
+tbody td{padding:10px 14px;border-bottom:1px solid var(--s2);text-align:center;color:var(--s6);font-size:12px}
+.tr{text-align:right}
+.s0c{background:#f0fdf4!important;color:#15803d;font-weight:700}
+.s1c{background:#fffbeb!important;color:#92400e;font-weight:700}
+.s2c{background:#fff7ed!important;color:#9a3412;font-weight:700}
+.s3c{background:#fff1f2!important;color:#be123c;font-weight:700}
+
+/* ── BADGES ── */
+.bdg{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:100px;font-size:10px;font-weight:700}
+.bdg-t{background:var(--t1);color:var(--t6);border:1px solid var(--t2)}
+.bdg-g{background:var(--g1);color:var(--g5);border:1px solid var(--g2)}
+
+/* ── RISK PANELS ── */
+.risk-row{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:22px 0}
+.rp{border-radius:var(--r20);padding:26px 22px;text-align:center;position:relative;overflow:hidden}
+.rp-low{background:linear-gradient(135deg,#f0fdf4,#dcfce7);border:1.5px solid #86efac}
+.rp-high{background:linear-gradient(135deg,#fff1f2,#fee2e2);border:1.5px solid #fca5a5}
+.rp-score{font-family:var(--fd);font-size:52px;font-weight:800;line-height:1;margin-bottom:8px;display:block}
+.rp-low .rp-score{color:#16a34a}
+.rp-high .rp-score{color:#dc2626}
+.rp-name{font-size:13.5px;font-weight:800;margin-bottom:12px}
+.rp-low .rp-name{color:#15803d}
+.rp-high .rp-name{color:#b91c1c}
+.rp-list{list-style:none;font-size:12px;color:var(--s6);text-align:right;line-height:2}
+
+/* ── CALCULATOR ── */
+.calc-wrap{background:var(--w);border-radius:var(--r20);overflow:hidden;box-shadow:0 8px 40px rgba(0,0,0,.1);border:1px solid var(--s2)}
+.calc-head{background:var(--c1);padding:26px 30px;position:relative;overflow:hidden}
+.calc-head::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 400px 200px at 90% 50%,rgba(14,165,233,.07) 0%,transparent 70%)}
+.calc-head-tag{
+  display:inline-flex;align-items:center;gap:7px;background:rgba(14,165,233,.1);
+  border:1px solid rgba(14,165,233,.2);border-radius:100px;padding:4px 12px;
+  margin-bottom:10px;font-size:9.5px;color:var(--t3);font-family:var(--fm);
+  font-weight:600;letter-spacing:1px;position:relative;
+}
+.calc-head h2{font-family:var(--fd);font-size:21px;color:#fff;font-weight:700;position:relative;margin-bottom:3px}
+.calc-head p{font-size:12px;color:rgba(255,255,255,.3);position:relative}
+.calc-body{padding:26px 30px}
+.calc-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:22px}
+.cf{background:var(--s0);border-radius:var(--r12);padding:16px;border:1.5px solid var(--s2);transition:all .2s var(--ease)}
+.cf:hover{border-color:var(--t3)}
+.cf.hit{border-color:var(--t4);background:var(--t1)}
+.cf-lbl{font-size:11px;font-weight:700;color:var(--s6);margin-bottom:10px;display:flex;align-items:center;justify-content:space-between}
+.cf-pts{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:22px;height:22px;border-radius:50%;font-size:11px;font-weight:800;
+  font-family:var(--fm);opacity:0;transition:all .2s var(--spring);
+}
+.cf-pts.show{opacity:1}
+.cp0{background:#f0fdf4;color:#15803d}
+.cp1{background:#fffbeb;color:#92400e}
+.cp2{background:#fff7ed;color:#9a3412}
+.cp3{background:#fff1f2;color:#be123c}
+.ropts{display:flex;flex-direction:column;gap:5px}
+.ropt{
+  display:flex;align-items:center;gap:9px;padding:8px 11px;
+  border-radius:var(--r8);border:1.5px solid var(--s2);cursor:pointer;
+  transition:all .12s var(--ease);background:#fff;user-select:none;
+}
+.ropt:hover{border-color:var(--t4);background:var(--t1)}
+.ropt.sel{border-color:var(--t5);background:rgba(14,165,233,.06);box-shadow:0 0 0 3px rgba(14,165,233,.09)}
+.ro-radio{
+  width:14px;height:14px;border:2px solid var(--s3);border-radius:50%;flex-shrink:0;
+  transition:all .12s;display:flex;align-items:center;justify-content:center;
+}
+.ropt.sel .ro-radio{border-color:var(--t5);background:var(--t5)}
+.ropt.sel .ro-radio::after{content:'';width:4px;height:4px;background:#fff;border-radius:50%}
+.ro-txt{font-size:12px;color:var(--s6);flex:1}
+.ropt.sel .ro-txt{color:var(--t6);font-weight:600}
+.ro-pts{font-size:10px;font-weight:800;padding:2px 7px;border-radius:100px;font-family:var(--fm)}
+
+/* ── SCORE DISPLAY ── */
+.score-disp{
+  background:var(--c1);border-radius:var(--r20);padding:30px;text-align:center;
+  position:relative;overflow:hidden;
+}
+.score-disp::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse 300px 200px at 50% 0%,rgba(14,165,233,.09) 0%,transparent 70%);
+}
+.gauge-wrap{margin:0 auto 18px;max-width:300px;position:relative;z-index:1}
+.gauge-bar{
+  width:100%;height:7px;border-radius:100px;
+  background:linear-gradient(90deg,#22c55e 0%,#22c55e 44%,#f59e0b 44%,#f59e0b 55%,#f43f5e 55%,#f43f5e 100%);
+  position:relative;box-shadow:0 0 12px rgba(0,0,0,.3);
+}
+.gauge-pin{
+  position:absolute;top:50%;transform:translateX(-50%) translateY(-50%);
+  width:20px;height:20px;background:#fff;
+  border:2.5px solid var(--t6);border-radius:50%;
+  box-shadow:0 2px 8px rgba(0,0,0,.3),0 0 10px rgba(14,165,233,.3);
+  transition:left .55s var(--spring);display:flex;align-items:center;justify-content:center;
+  font-size:7.5px;font-weight:800;color:var(--c1);font-family:var(--fm);z-index:2;left:0;
+}
+.gauge-labels{display:flex;justify-content:space-between;font-size:9.5px;color:rgba(255,255,255,.22);margin-top:5px;font-family:var(--fm)}
+.score-lbl{font-size:9.5px;letter-spacing:2px;color:rgba(255,255,255,.28);margin-bottom:5px;font-family:var(--fm)}
+.score-num{
+  font-family:var(--fd);font-size:78px;font-weight:800;line-height:1;display:block;
+  color:rgba(255,255,255,.15);transition:all .35s var(--spring);position:relative;z-index:1;
+}
+.score-num.v{color:#fff}
+.score-num.low{color:#4ade80;text-shadow:0 0 28px rgba(74,222,128,.28)}
+.score-num.high{color:#f87171;text-shadow:0 0 28px rgba(248,113,113,.28)}
+.score-chips{display:flex;justify-content:center;gap:5px;flex-wrap:wrap;margin:12px 0;position:relative;z-index:1}
+.chip{
+  font-size:9.5px;font-weight:600;padding:3px 9px;border-radius:100px;
+  background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.09);
+  color:rgba(255,255,255,.35);font-family:var(--fm);transition:all .2s var(--ease);
+}
+.chip.a{background:rgba(14,165,233,.14);border-color:rgba(14,165,233,.3);color:var(--t3)}
+.score-badge{display:inline-block;padding:8px 22px;border-radius:100px;font-size:13.5px;font-weight:800;transition:all .25s;position:relative;z-index:1}
+.sb-p{background:rgba(255,255,255,.05);border:1.5px solid rgba(255,255,255,.09);color:rgba(255,255,255,.22)}
+.sb-l{background:rgba(34,197,94,.14);border:1.5px solid rgba(34,197,94,.28);color:#4ade80;box-shadow:0 0 18px rgba(34,197,94,.14)}
+.sb-h{background:rgba(244,63,94,.14);border:1.5px solid rgba(244,63,94,.28);color:#f87171;box-shadow:0 0 18px rgba(244,63,94,.14)}
+.rec-panel{
+  margin-top:20px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);
+  border-radius:var(--r12);padding:18px;text-align:right;display:none;
+  position:relative;z-index:1;
+}
+.rec-panel.show{display:block;animation:secIn .25s var(--ease) both}
+.rec-head{font-size:10px;font-weight:700;color:var(--t4);margin-bottom:10px;letter-spacing:.5px;font-family:var(--fm)}
+.rec-row{display:flex;align-items:flex-start;gap:9px;padding:6px 0;border-bottom:1px solid rgba(255,255,255,.05);font-size:12px;color:rgba(255,255,255,.62);line-height:1.5}
+.rec-row:last-child{border:none}
+.rec-dot{width:4px;height:4px;border-radius:50%;background:var(--t4);flex-shrink:0;margin-top:5px}
+.calc-foot{display:flex;justify-content:flex-end;gap:10px;padding:16px 30px;border-top:1px solid var(--s2);background:var(--s0)}
+
+/* ── COMPONENT BOXES ── */
+.comp-box{background:var(--w);border-radius:var(--r20);overflow:hidden;border:1px solid var(--s2);margin-bottom:14px;box-shadow:0 1px 4px rgba(0,0,0,.06)}
+.comp-head{padding:14px 20px;display:flex;align-items:center;gap:12px}
+.comp-num{width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,.15);display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:900;color:#fff;flex-shrink:0;font-family:var(--fm)}
+.comp-name{font-size:14.5px;font-weight:800;color:#fff}
+.comp-sub{font-size:11px;color:rgba(255,255,255,.42);margin-top:1px}
+.comp-body{padding:18px 20px;display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.ch1{background:linear-gradient(135deg,var(--c3),var(--t6))}
+.ch2{background:linear-gradient(135deg,var(--c3),#1d4ed8)}
+.ch3{background:linear-gradient(135deg,#451a03,var(--g5))}
+.ch4{background:linear-gradient(135deg,#3f0f1a,#be123c)}
+.ch5{background:linear-gradient(135deg,var(--c3),#1e3a5f)}
+
+/* ── TOOLTIP ── */
+.tt{position:relative;display:inline}
+.tt-t{text-decoration:underline;text-decoration-style:dotted;text-decoration-color:var(--t4);color:var(--t6);font-weight:600;cursor:help}
+.tt-c{
+  display:none;position:absolute;bottom:calc(100% + 7px);right:50%;transform:translateX(50%);
+  background:var(--c3);color:rgba(255,255,255,.82);padding:9px 12px;border-radius:var(--r12);
+  font-size:11px;width:210px;z-index:999;box-shadow:0 8px 32px rgba(0,0,0,.35);
+  line-height:1.6;text-align:right;direction:rtl;border:1px solid rgba(255,255,255,.07);
+}
+.tt-c::after{content:'';position:absolute;top:100%;right:50%;transform:translateX(50%);border:5px solid transparent;border-top-color:var(--c3)}
+.tt:hover .tt-c{display:block;animation:secIn .12s var(--ease) both}
+
+/* ── CASE CARDS ── */
+.case-card{background:var(--w);border-radius:var(--r20);overflow:hidden;border:1px solid var(--s2);margin-bottom:18px;box-shadow:0 1px 4px rgba(0,0,0,.06);transition:box-shadow .2s var(--ease)}
+.case-card.open{box-shadow:0 8px 30px rgba(14,165,233,.12);border-color:rgba(14,165,233,.18)}
+.case-head{display:flex;align-items:center;gap:14px;padding:16px 20px;cursor:pointer;background:var(--c2);transition:background .12s;user-select:none}
+.case-head:hover{background:var(--c3)}
+.case-ava{width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.07);border:1.5px solid rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center;font-size:19px;flex-shrink:0}
+.case-info{flex:1}
+.case-title{font-size:13.5px;font-weight:700;color:#fff;margin-bottom:2px}
+.case-meta{font-size:11px;color:rgba(255,255,255,.33)}
+.case-st{padding:4px 11px;border-radius:100px;font-size:9.5px;font-weight:700;font-family:var(--fm)}
+.cs-idle{background:rgba(255,255,255,.07);color:rgba(255,255,255,.3)}
+.cs-done{background:rgba(34,197,94,.14);color:var(--n4);border:1px solid rgba(34,197,94,.22)}
+.cs-try{background:rgba(245,158,11,.12);color:var(--g2);border:1px solid rgba(245,158,11,.18)}
+.case-body{padding:22px;display:none}
+.case-body.open{display:block;animation:secIn .22s var(--ease) both}
+.vitals{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:9px;margin:14px 0}
+.vit{background:var(--s0);border:1px solid var(--s2);border-radius:var(--r12);padding:12px;text-align:center}
+.vit-val{font-family:var(--fd);font-size:20px;font-weight:800;color:var(--t6);display:block;line-height:1;margin-bottom:3px}
+.vit-lbl{font-size:10px;color:var(--s5)}
+.q-area{background:var(--s0);border-radius:var(--r12);padding:18px;margin-top:16px;border:1.5px solid var(--s2)}
+.q-txt{font-size:14px;font-weight:700;color:var(--c1);margin-bottom:14px}
+.ans-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.ans-btn{background:#fff;border:1.5px solid var(--s2);border-radius:var(--r12);padding:12px 14px;font-size:12.5px;cursor:pointer;text-align:right;font-family:var(--fa);color:var(--s6);line-height:1.5;transition:all .12s var(--ease)}
+.ans-btn:hover{border-color:var(--t4);background:var(--t1);color:var(--t6)}
+.ans-btn.correct{border-color:#22c55e;background:#f0fdf4;color:#15803d;pointer-events:none}
+.ans-btn.wrong{border-color:var(--r4);background:var(--r1);color:#be123c;pointer-events:none}
+.ans-btn.dim{pointer-events:none;opacity:.42}
+.fb{margin-top:12px;padding:13px 16px;border-radius:var(--r12);border:1px solid;display:none;animation:secIn .18s var(--ease) both}
+.fb.show{display:block}
+.fb-ok{background:#f0fdf4;border-color:#86efac}
+.fb-ng{background:#fff1f2;border-color:#fca5a5}
+.fb-title{font-weight:800;font-size:12.5px;margin-bottom:4px}
+.fb-ok .fb-title{color:#15803d}.fb-ng .fb-title{color:#be123c}
+.fb-text{font-size:12px;line-height:1.75}
+.fb-ok .fb-text{color:#166534}.fb-ng .fb-text{color:#9f1239}
+
+/* ── FLOWCHARTS ── */
+.flow-box{border:1px solid var(--s2);border-radius:var(--r20);overflow:hidden;margin:18px 0;box-shadow:0 1px 4px rgba(0,0,0,.06)}
+.flow-head{display:flex;align-items:center;gap:11px;padding:13px 18px;background:var(--c2);font-size:13px;font-weight:700;color:#fff}
+.flow-head-ico{width:28px;height:28px;background:rgba(14,165,233,.14);border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:13px}
+.flow-body{padding:20px 18px;background:var(--s0)}
+.flow-step{
+  background:#fff;border:1.5px solid var(--s2);border-radius:var(--r12);
+  padding:13px 16px;margin-bottom:5px;cursor:pointer;
+  transition:all .12s var(--ease);display:flex;align-items:center;gap:13px;position:relative;
+}
+.flow-step:hover{border-color:var(--t4);transform:translateX(-3px);background:var(--t1)}
+.flow-step.open{border-color:var(--t5);background:var(--t1)}
+.flow-step::after{content:'▾';position:absolute;left:14px;font-size:10px;color:var(--s4);transition:transform .12s}
+.flow-step.open::after{transform:rotate(180deg);color:var(--t6)}
+.flow-num{width:28px;height:28px;background:var(--c3);color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;flex-shrink:0;font-family:var(--fm)}
+.flow-step.open .flow-num{background:var(--t6)}
+.flow-step-title{font-size:13px;font-weight:700;color:var(--c1)}
+.flow-step-sub{font-size:10.5px;color:var(--s5);margin-top:1px}
+.flow-detail{
+  background:#fff;border:1.5px solid var(--t2);border-top:none;
+  border-radius:0 0 var(--r12) var(--r12);padding:13px 16px 15px;
+  font-size:12.5px;color:var(--s6);line-height:1.8;display:none;
+  margin-bottom:7px;margin-top:-7px;
+}
+.flow-detail.open{display:block;animation:secIn .18s var(--ease) both}
+.flow-arr{text-align:center;color:var(--t4);font-size:15px;margin:2px 0}
+.decision{
+  background:#fffbeb;border:2px solid var(--g2);border-radius:var(--r12);
+  padding:13px 18px;text-align:center;font-weight:700;font-size:12.5px;
+  color:#92400e;max-width:370px;margin:0 auto 13px;
+}
+.branches{display:flex;gap:14px;justify-content:center;margin-top:11px}
+.branch{flex:1;max-width:200px;border-radius:var(--r12);padding:13px 14px;font-size:12px;font-weight:700}
+.b-yes{background:#f0fdf4;border:1.5px solid #86efac;color:#15803d}
+.b-no{background:#fff1f2;border:1.5px solid #fca5a5;color:#be123c}
+.b-lbl{font-size:9.5px;font-weight:800;letter-spacing:1px;margin-bottom:5px;display:block;font-family:var(--fm)}
+
+/* ── QUIZ ── */
+.quiz-wrap{background:#fff;border-radius:var(--r20);overflow:hidden;border:1px solid var(--s2);box-shadow:0 4px 20px rgba(0,0,0,.08)}
+.qz-head{background:var(--c1);padding:18px 24px;display:flex;align-items:center;justify-content:space-between}
+.qz-title{font-size:14.5px;font-weight:800;color:#fff;margin-bottom:2px}
+.qz-info{font-size:10.5px;color:rgba(255,255,255,.32);font-family:var(--fm)}
+.qz-score{font-family:var(--fd);font-size:19px;font-weight:800;color:var(--t3)}
+.qz-prog{height:2.5px;background:rgba(255,255,255,.07)}
+.qz-prog-fill{height:100%;background:linear-gradient(90deg,var(--t5),var(--t3));transition:width .35s var(--ease);box-shadow:0 0 7px rgba(14,165,233,.4)}
+.qz-body{padding:26px}
+.qz-qnum{font-size:9.5px;font-weight:700;color:var(--t6);letter-spacing:2px;text-transform:uppercase;margin-bottom:7px;font-family:var(--fm)}
+.qz-qtxt{font-size:15.5px;font-weight:700;color:var(--c1);line-height:1.5;margin-bottom:20px}
+.qz-opts{display:flex;flex-direction:column;gap:8px}
+.qopt{
+  background:var(--s0);border:1.5px solid var(--s2);border-radius:var(--r12);
+  padding:12px 15px;cursor:pointer;transition:all .12s var(--ease);
+  display:flex;align-items:center;gap:11px;font-size:13px;color:var(--s6);
+}
+.qopt:hover{border-color:var(--t4);background:var(--t1);color:var(--c1)}
+.qopt-l{width:25px;height:25px;border-radius:50%;background:var(--s2);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;font-family:var(--fm);flex-shrink:0;transition:all .12s}
+.qopt.qc{border-color:#22c55e;background:#f0fdf4;color:#15803d;pointer-events:none}
+.qopt.qc .qopt-l{background:#22c55e;color:#fff}
+.qopt.qw{border-color:var(--r4);background:var(--r1);color:#be123c;pointer-events:none}
+.qopt.qw .qopt-l{background:var(--r4);color:#fff}
+.qopt.qs{border-color:#22c55e;background:#f0fdf4;color:#15803d;pointer-events:none}
+.qopt.qs .qopt-l{background:#22c55e;color:#fff}
+.qopt.qd{pointer-events:none;opacity:.38}
+.qz-exp{margin-top:16px;padding:14px 18px;background:var(--t1);border-right:3px solid var(--t5);border-radius:var(--r8);display:none;animation:secIn .2s var(--ease) both}
+.qz-exp.show{display:block}
+.qz-exp-title{font-size:9.5px;font-weight:700;color:var(--t6);letter-spacing:1.5px;margin-bottom:5px;font-family:var(--fm)}
+.qz-exp-txt{font-size:12px;color:#0369a1;line-height:1.8}
+.qz-foot{padding:16px 24px;border-top:1px solid var(--s2);background:var(--s0);display:flex;justify-content:space-between;align-items:center}
+.qnav{background:var(--c3);color:rgba(255,255,255,.72);border:1px solid rgba(255,255,255,.07);padding:8px 18px;border-radius:var(--r12);font-size:12.5px;font-weight:700;cursor:pointer;font-family:var(--fa);transition:all .12s}
+.qnav:hover{background:var(--c4);color:#fff}
+.qnav:disabled{opacity:.3;cursor:not-allowed}
+.qnav.prim{background:linear-gradient(135deg,var(--t6),var(--t5));color:#fff;border-color:transparent}
+.qnav.prim:hover{background:linear-gradient(135deg,var(--t5),var(--t4))}
+.results-card{background:linear-gradient(135deg,#fefce8,#fef9c3);border:1.5px solid var(--g2);border-radius:var(--r20);padding:38px;text-align:center;position:relative;overflow:hidden;box-shadow:0 8px 32px rgba(245,158,11,.12)}
+.results-card::before{content:'🏆';position:absolute;font-size:130px;top:-15px;left:-15px;opacity:.06;transform:rotate(-14deg)}
+
+/* ── AUTHOR CARD ── */
+.author-card{
+  background:var(--c1);border-radius:var(--r20);padding:20px 24px;
+  display:flex;align-items:center;gap:16px;flex-wrap:wrap;
+  border:1px solid rgba(14,165,233,.09);margin-top:28px;
+}
+.au-ava{width:50px;height:50px;background:rgba(14,165,233,.11);border:2px solid rgba(14,165,233,.22);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:23px;flex-shrink:0}
+.au-name{font-size:14.5px;font-weight:800;color:#fff;margin-bottom:2px}
+.au-role{font-size:11.5px;color:rgba(255,255,255,.38)}
+.au-hosp{font-size:11px;color:var(--t4);margin-top:2px}
+
+/* ── QUICK GUIDE ── */
+.qg-wrap{background:var(--c1);border-radius:var(--r20);padding:28px;border:1px solid rgba(14,165,233,.1);position:relative;overflow:hidden}
+.qg-wrap::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 450px 250px at 90% 50%,rgba(14,165,233,.04) 0%,transparent 70%);pointer-events:none}
+.qg-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
+.qg-panel{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.06);border-radius:var(--r12);padding:16px}
+.qg-title{font-size:11px;font-weight:700;color:var(--t3);margin-bottom:10px;display:flex;align-items:center;gap:7px;font-family:var(--fm);letter-spacing:.4px}
+
+/* ── REFERENCES ── */
+.ref{padding:12px 0;border-bottom:1px solid var(--s2);font-size:12px;color:var(--s6);direction:ltr;text-align:left;font-family:Georgia,serif;line-height:1.7;display:flex;gap:11px}
+.ref-n{font-family:var(--fm);font-size:10.5px;font-weight:700;color:var(--t6);min-width:20px;flex-shrink:0}
+
+/* ── FOOTER ── */
+footer{background:var(--c0);border-top:1px solid rgba(255,255,255,.04);padding:18px 48px;text-align:center;font-size:11px;color:rgba(255,255,255,.2)}
+footer strong{color:var(--t4)}
+
+/* ── 2-COL ── */
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+
+/* ── STAGGER ── */
+.stagger>*{animation:secIn .4s var(--ease) both}
+.stagger>*:nth-child(1){animation-delay:.04s}
+.stagger>*:nth-child(2){animation-delay:.09s}
+.stagger>*:nth-child(3){animation-delay:.14s}
+.stagger>*:nth-child(4){animation-delay:.19s}
+.stagger>*:nth-child(5){animation-delay:.24s}
+.stagger>*:nth-child(6){animation-delay:.29s}
+
+/* ── RESPONSIVE ── */
+@media(max-width:860px){
+  #sidebar{transform:translateX(244px)}
+  #sidebar.open{transform:translateX(0)}
+  #main{margin-right:0!important}
+  .wrap{padding:26px 16px}
+  .hero{padding:38px 18px 52px}
+  .hero-h1{font-size:36px}
+  .calc-grid,.comp-body,.risk-row,.qg-grid,.two-col{grid-template-columns:1fr}
+  .ans-grid{grid-template-columns:1fr}
+  .branches{flex-direction:column;align-items:center}
+  .hero-stats{flex-direction:column;max-width:280px}
+  .tabbar{padding:0 8px}
+}
+@media print{
+  #topbar,#sidebar,.tabbar,.calc-foot,.qz-foot{display:none!important}
+  #main{margin:0!important}
+  .sec{display:block!important;page-break-before:always}
+}
+</style>
+</head>
+<body>
+<!-- TOP BAR -->
+<header id="topbar">
+  <div class="brand">
+    <div class="brand-icon">🩺</div>
+    <div><div class="brand-text">mNUTRIC Academy</div><span class="brand-sub">Al-Kafeel Super Speciality Hospital</span></div>
+  </div>
+  <div class="topbar-gap"></div>
+  <div class="topbar-actions">
+    <button class="tbtn" onclick="toggleSB()">☰</button>
+    <button class="tbtn" onclick="toggleDark()" id="dkBtn">🌙</button>
+    <button class="tbtn" onclick="window.print()">🖨️</button>
+    <button class="tbtn tbtn-accent" onclick="goTo('calculator')">🧮 الحاسبة</button>
+  </div>
+</header>
+<div class="progress-rail"><div class="progress-car" id="rdProg"></div></div>
+
+<!-- SIDEBAR -->
+<nav id="sidebar">
+  <div class="sb-sec">التنقل</div>
+  <a class="sb-item on" onclick="goTo('home')"><div class="sb-ico">🏠</div>الرئيسية</a>
+  <a class="sb-item" onclick="goTo('intro')"><div class="sb-ico">📖</div>المقدمة العلمية</a>
+  <a class="sb-item" onclick="goTo('objectives')"><div class="sb-ico">🎯</div>أهداف البرنامج</a>
+  <a class="sb-item" onclick="goTo('whatismnutric')"><div class="sb-ico">❓</div>ما هو mNUTRIC</a>
+  <a class="sb-item" onclick="goTo('components')"><div class="sb-ico">🔢</div>المكونات الخمسة</a>
+  <a class="sb-item" onclick="goTo('interpretation')"><div class="sb-ico">💡</div>تفسير النتائج</a>
+  <a class="sb-item" onclick="goTo('clinical')"><div class="sb-ico">🏥</div>التطبيق السريري</a>
+  <div class="sb-sec">أدوات تفاعلية</div>
+  <a class="sb-item" onclick="goTo('calculator')"><div class="sb-ico">🧮</div>الحاسبة التفاعلية<span class="sb-tag">NEW</span></a>
+  <a class="sb-item" onclick="goTo('cases')"><div class="sb-ico">👥</div>الحالات السريرية</a>
+  <a class="sb-item" onclick="goTo('flowcharts')"><div class="sb-ico">🔀</div>الخوارزميات</a>
+  <a class="sb-item" onclick="goTo('quiz')"><div class="sb-ico">📝</div>اختبار المعرفة</a>
+  <div class="sb-sec">مراجع</div>
+  <a class="sb-item" onclick="goTo('references')"><div class="sb-ico">📚</div>المراجع العلمية</a>
+  <a class="sb-item" onclick="goTo('quickguide')"><div class="sb-ico">⚡</div>الدليل السريع</a>
+</nav>
+
+<!-- MAIN -->
+<main id="main">
+
+<!-- TAB BAR -->
+<div class="tabbar">
+  <button class="tabbtn on" onclick="goTo('home')">الرئيسية</button>
+  <button class="tabbtn" onclick="goTo('intro')">المقدمة</button>
+  <button class="tabbtn" onclick="goTo('whatismnutric')">mNUTRIC</button>
+  <button class="tabbtn" onclick="goTo('components')">المكونات</button>
+  <button class="tabbtn" onclick="goTo('calculator')">🧮 الحاسبة</button>
+  <button class="tabbtn" onclick="goTo('cases')">الحالات</button>
+  <button class="tabbtn" onclick="goTo('flowcharts')">الخوارزميات</button>
+  <button class="tabbtn" onclick="goTo('quiz')">الاختبار</button>
+  <button class="tabbtn" onclick="goTo('quickguide')">⚡ Quick Guide</button>
+</div>
+
+<!-- ═══════════ HOME ═══════════ -->
+<section class="sec on" id="sec-home">
+  <div class="hero">
+    <div class="hero-grid-bg"></div>
+    <div class="hero-glow1"></div>
+    <div class="hero-glow2"></div>
+    <div class="hero-live">
+      <div class="live-dot"></div>
+      <span class="live-text">منصة تدريبية متكاملة · Al-Kafeel Super Speciality Hospital</span>
+    </div>
+    <div class="hero-eyebrow">ICU CLINICAL NUTRITION TRAINING PLATFORM</div>
+    <h1 class="hero-h1">mNUTRIC <em>Academy</em></h1>
+    <div class="hero-ar">منصة التدريب التفاعلية — تقييم الخطر التغذوي</div>
+    <p class="hero-desc">برنامج تدريبي تفاعلي متكامل مبني على أحدث إرشادات ASPEN · ESPEN · SCCM 2024–2026 لكادر التغذية العلاجية في ICU وHDU.</p>
+    <div class="hero-cta">
+      <button class="btn btn-teal" onclick="goTo('calculator')">🧮 ابدأ بالحاسبة التفاعلية</button>
+      <button class="btn btn-ghost" onclick="goTo('intro')">📖 ابدأ التعلم</button>
+    </div>
+    <div class="hero-stats">
+      <div class="hs"><span class="hs-val">5</span><div class="hs-lbl">متغيرات سريرية<br>Clinical Variables</div></div>
+      <div class="hs"><span class="hs-val">0–9</span><div class="hs-lbl">مدى النقاط<br>Score Range</div></div>
+      <div class="hs"><span class="hs-val">≥5</span><div class="hs-lbl">عتبة الخطر<br>High Risk Cutoff</div></div>
+      <div class="hs"><span class="hs-val">48h</span><div class="hs-lbl">نافذة التطبيق<br>Application Window</div></div>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="eyebrow">وحدات التدريب</div>
+    <div class="sec-title">ابدأ رحلتك التعليمية</div>
+    <div class="card-grid stagger">
+      <div class="card" onclick="goTo('intro')" style="cursor:pointer"><div class="card-stripe cs-t"></div><div class="card-body"><div class="card-ico ci-t">📖</div><div class="card-title">المقدمة العلمية</div><div class="card-text">أهمية التغذية في ICU وخطورة سوء التغذية على المرضى الحرجين، مع إحصاءات سريرية معتمدة</div></div></div>
+      <div class="card" onclick="goTo('whatismnutric')" style="cursor:pointer"><div class="card-stripe cs-t"></div><div class="card-body"><div class="card-ico ci-t">❓</div><div class="card-title">ما هو mNUTRIC Score؟</div><div class="card-text">تاريخ الأداة والفرق بين NUTRIC وmNUTRIC والاعتمادية العلمية وفق Heyland 2016</div></div></div>
+      <div class="card" onclick="goTo('components')" style="cursor:pointer"><div class="card-stripe cs-g"></div><div class="card-body"><div class="card-ico ci-g">🔢</div><div class="card-title">المكونات الخمسة</div><div class="card-text">شرح تفصيلي: العمر · APACHE II · SOFA · الأمراض المصاحبة · أيام الإقامة</div></div></div>
+      <div class="card" onclick="goTo('calculator')" style="cursor:pointer"><div class="card-stripe cs-t"></div><div class="card-body"><div class="card-ico ci-t">🧮</div><div class="card-title">الحاسبة التفاعلية</div><div class="card-text">احسب النقاط فورياً مع تفسير وتوصيات تغذوية مخصصة</div><div style="margin-top:9px"><span class="bdg bdg-t">✨ جرّب الآن</span></div></div></div>
+      <div class="card" onclick="goTo('cases')" style="cursor:pointer"><div class="card-stripe cs-b"></div><div class="card-body"><div class="card-ico ci-b">👥</div><div class="card-title">الحالات السريرية</div><div class="card-text">5 حالات تفاعلية: إنتان · صدمة قلبية · جراحة · رضح · قصور كلوي</div></div></div>
+      <div class="card" onclick="goTo('quiz')" style="cursor:pointer"><div class="card-stripe cs-r"></div><div class="card-body"><div class="card-ico ci-r">📝</div><div class="card-title">اختبار المعرفة</div><div class="card-text">10 أسئلة متعددة الاختيار مع شرح علمي فوري وشهادة إتمام</div><div style="margin-top:9px"><span class="bdg bdg-g">10 أسئلة</span></div></div></div>
+    </div>
+    <div class="author-card">
+      <div class="au-ava">👨‍⚕️</div>
+      <div style="flex:1"><div class="au-name">Mujtaba Sabah, Nutritionist</div><div class="au-role">Clinical Nutrition Department — قسم التغذية العلاجية</div><div class="au-hosp">Al-Kafeel Super Speciality Hospital, Karbala, Iraq</div></div>
+      <div style="text-align:left;flex-shrink:0"><div style="font-size:9px;color:rgba(255,255,255,.22);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:4px;font-family:var(--fm)">Evidence-Based</div><div style="font-size:11.5px;color:rgba(255,255,255,.38)">ASPEN · ESPEN · SCCM 2024–2026</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ INTRO ═══════════ -->
+<section class="sec" id="sec-intro">
+  <div class="wrap">
+    <div class="eyebrow">القسم الأول</div>
+    <div class="sec-title">المقدمة العلمية</div>
+    <div class="sec-sub">أهمية التغذية العلاجية في وحدات العناية المركزة</div>
+    <p style="font-size:14px;color:var(--s6);line-height:1.9;margin-bottom:22px">تُعدّ التغذية العلاجية ركيزةً أساسية في إدارة المرضى الحرجين. يعانون من <span class="tt"><span class="tt-t">ضغط استقلابي شديد</span><span class="tt-c">Metabolic Stress: حالة فسيولوجية تؤدي لتسارع هدم البروتين وزيادة متطلبات الطاقة وضعف المناعة</span></span> يؤدي لزيادة الاحتياجات الغذائية. التدخل التغذوي المبكر المدروس يُحسّن النتائج السريرية بشكل موثّق.</p>
+    <div class="stat-row stagger">
+      <div class="sc teal"><span class="sc-val">30–50%</span><div class="sc-lbl">نسبة سوء التغذية عند دخول ICU</div></div>
+      <div class="sc red"><span class="sc-val">40%</span><div class="sc-lbl">ارتفاع معدل الوفيات مع سوء التغذية</div></div>
+      <div class="sc gold"><span class="sc-val">2–3×</span><div class="sc-lbl">زيادة مخاطر المضاعفات</div></div>
+      <div class="sc blue"><span class="sc-val">&gt;7d</span><div class="sc-lbl">متوسط إقامة مريض سوء التغذية</div></div>
+    </div>
+    <hr class="rule">
+    <div class="two-col">
+      <div>
+        <div class="cl c-dng"><div class="cl-ico">⚠️</div><div><div class="cl-title">المخاطر الفيزيولوجية</div><ul class="cl-text" style="padding-right:14px;line-height:2.1"><li>ضعف العضلات التنفسية → صعوبة فطام التنفس الاصطناعي</li><li>ضعف المناعة → زيادة العدوى</li><li>تأخر التئام الجروح والعمليات</li><li>متلازمة الحصة الغذائية <span class="tt"><span class="tt-t">Refeeding Syndrome</span><span class="tt-c">اضطرابات أيضية عند البدء بالتغذية بعد صيام، أبرزها نقص الفوسفات الحاد</span></span></li><li>الضمور العضلي المتسارع <span class="tt"><span class="tt-t">Sarcopenia</span><span class="tt-c">فقدان الكتلة العضلية في ICU يؤثر سلباً على التعافي</span></span></li></ul></div></div>
+      </div>
+      <div>
+        <div class="cl c-warn"><div class="cl-ico">📊</div><div><div class="cl-title">Impact on Clinical Outcomes</div><ul class="cl-text" style="padding-right:14px;line-height:2.1;direction:ltr;text-align:left"><li>Increased ICU & hospital length of stay</li><li>Higher 28-day and 90-day mortality</li><li>Prolonged mechanical ventilation</li><li>Higher secondary infection incidence</li><li>Poor functional recovery post-ICU</li></ul></div></div>
+      </div>
+    </div>
+    <div class="pearl"><div class="pearl-ico">💎</div><div><div class="pearl-title">CLINICAL PEARL</div><div class="pearl-text">mNUTRIC هو أداة <strong>فحص الخطر التغذوي</strong> (Nutrition Risk Screening Tool) وليس أداة تشخيص لسوء التغذية. هذا التمييز ضروري في الأدبيات. (ESPEN Consensus 2023)</div></div></div>
+    <div style="margin-top:26px;text-align:center"><button class="btn btn-teal" onclick="goTo('whatismnutric')">التالي: ما هو mNUTRIC Score؟ ←</button></div>
+  </div>
+</section>
+
+<!-- ═══════════ OBJECTIVES ═══════════ -->
+<section class="sec" id="sec-objectives">
+  <div class="wrap">
+    <div class="eyebrow">القسم الثاني</div>
+    <div class="sec-title">أهداف البرنامج التدريبي</div>
+    <div class="card-grid stagger">
+      <div class="card"><div class="card-stripe cs-t"></div><div class="card-body"><div class="card-ico ci-t">🧠</div><div class="card-title">المعرفة النظرية</div><div class="card-text">فهم أسس mNUTRIC العلمية والفرق بين NUTRIC وmNUTRIC وعلاقته بـ APACHE II وSOFA</div></div></div>
+      <div class="card"><div class="card-stripe cs-b"></div><div class="card-body"><div class="card-ico ci-b">🧮</div><div class="card-title">المهارة الحسابية</div><div class="card-text">حساب mNUTRIC Score بدقة لأي مريض ICU باستخدام البيانات من الملف الطبي</div></div></div>
+      <div class="card"><div class="card-stripe cs-g"></div><div class="card-body"><div class="card-ico ci-g">💡</div><div class="card-title">التفسير السريري</div><div class="card-text">ترجمة النتيجة لقرارات تغذوية: وقت البدء، نوع التغذية، كميات الطاقة والبروتين</div></div></div>
+      <div class="card"><div class="card-stripe cs-r"></div><div class="card-body"><div class="card-ico ci-r">📋</div><div class="card-title">التوثيق والتواصل</div><div class="card-text">توثيق النتائج في EMR وإبلاغ الفريق الطبي بالتوصيات بشكل منظم</div></div></div>
+      <div class="card"><div class="card-stripe cs-n"></div><div class="card-body"><div class="card-ico ci-n">🔄</div><div class="card-title">المتابعة الدورية</div><div class="card-text">إعادة تقييم mNUTRIC أسبوعياً وعند التغيرات السريرية المهمة</div></div></div>
+      <div class="card"><div class="card-stripe cs-t"></div><div class="card-body"><div class="card-ico ci-t">⚠️</div><div class="card-title">تجنب الأخطاء</div><div class="card-text">معرفة أكثر 6 أخطاء شيوعاً في تطبيق mNUTRIC وكيفية تفاديها عملياً</div></div></div>
+    </div>
+    <div class="cl c-teal" style="margin-top:22px"><div class="cl-ico">🏆</div><div><div class="cl-title">معيار النجاح | Pass Criteria</div><div class="cl-text"><strong>Pre/Post-Test:</strong> ≥70% · <strong>Competency:</strong> ≥8/10 كفاءات · <strong>الشهادة:</strong> عند اجتياز جميع المعايير</div></div></div>
+  </div>
+</section>
+
+<!-- ═══════════ WHAT IS mNUTRIC ═══════════ -->
+<section class="sec" id="sec-whatismnutric">
+  <div class="wrap">
+    <div class="eyebrow">القسم الثالث</div>
+    <div class="sec-title">ما هو mNUTRIC Score؟</div>
+    <div class="sec-sub">أداة فحص الخطر التغذوي المُعدَّلة لمرضى العناية المركزة</div>
+    <div class="two-col">
+      <div>
+        <p style="font-size:13.5px;color:var(--s6);line-height:1.9;margin-bottom:14px"><strong>mNUTRIC (Modified NUTRIC Score)</strong> هو أداة متخصصة لتقييم خطر التغذية في مرضى <span class="tt"><span class="tt-t">ICU</span><span class="tt-c">وحدة العناية المركزة: قسم متخصص لإدارة المرضى الحرجين</span></span>، طوّرها Heyland وزملاؤه عام 2016 بحذف متغير IL-6.</p>
+        <div class="cl c-teal"><div class="cl-ico">🔬</div><div><div class="cl-title">هدف الأداة</div><div class="cl-text">تحديد المرضى الأكثر احتمالاً للاستفادة من <strong>التغذية المبكرة المكثفة</strong>، وليس تشخيص سوء التغذية.</div></div></div>
+      </div>
+      <div>
+        <div class="tbl">
+          <table>
+            <thead><tr><th>الخاصية</th><th>NUTRIC</th><th>mNUTRIC</th></tr></thead>
+            <tbody>
+              <tr><td>المتغيرات</td><td>6</td><td class="s0c">5</td></tr>
+              <tr><td>IL-6</td><td>مطلوب</td><td class="s0c">محذوف</td></tr>
+              <tr><td>المدى</td><td>0–10</td><td class="s0c">0–9</td></tr>
+              <tr><td>سهولة التطبيق</td><td>متوسطة</td><td class="s0c">عالية</td></tr>
+              <tr><td>الاعتمادية</td><td>عالية</td><td class="s0c">عالية جداً</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <hr class="rule">
+    <div class="card-grid stagger">
+      <div class="card"><div class="card-stripe cs-t"></div><div class="card-body"><div class="card-ico ci-t">⏰</div><div class="card-title">التوقيت</div><div class="card-text">خلال أول <strong>24–48 ساعة</strong> من الدخول. يُعاد أسبوعياً أو عند تغيّر الحالة.</div></div></div>
+      <div class="card"><div class="card-stripe cs-b"></div><div class="card-body"><div class="card-ico ci-b">🏥</div><div class="card-title">مكان التطبيق</div><div class="card-text">ICU وHDU فقط. لمرضى الأجنحة استخدم <strong>NRS-2002</strong> أو MUST.</div></div></div>
+      <div class="card"><div class="card-stripe cs-g"></div><div class="card-body"><div class="card-ico ci-g">👥</div><div class="card-title">المجموعة المستهدفة</div><div class="card-text">جميع البالغين في ICU/HDU. غير مُصادَق عليه للأطفال أو العيادات الخارجية.</div></div></div>
+      <div class="card"><div class="card-stripe cs-r"></div><div class="card-body"><div class="card-ico ci-r">🔄</div><div class="card-title">إعادة التقييم</div><div class="card-text">كل أسبوع أو عند: إنتان جديد · قصور كلوي · تغيّر SOFA بـ ≥2 نقطة.</div></div></div>
+    </div>
+    <div style="margin-top:26px;text-align:center"><button class="btn btn-teal" onclick="goTo('components')">التالي: المكونات الخمسة ←</button></div>
+  </div>
+</section>
+<!-- ═══════════ COMPONENTS ═══════════ -->
+<section class="sec" id="sec-components">
+  <div class="wrap">
+    <div class="eyebrow">القسم الرابع</div>
+    <div class="sec-title">المكونات الخمسة | Score Components</div>
+    <div class="tbl">
+      <table>
+        <thead><tr><th>المتغير</th><th>الفئة</th><th>النقطة</th><th>الحد الأقصى</th></tr></thead>
+        <tbody>
+          <tr><td class="tr" rowspan="3"><strong>العمر</strong></td><td>&lt;50 سنة</td><td class="s0c">0</td><td rowspan="3"><strong>2</strong></td></tr>
+          <tr><td>50–74 سنة</td><td class="s1c">1</td></tr>
+          <tr><td>≥75 سنة</td><td class="s2c">2</td></tr>
+          <tr><td class="tr" rowspan="4"><strong>APACHE II</strong></td><td>&lt;15</td><td class="s0c">0</td><td rowspan="4"><strong>3</strong></td></tr>
+          <tr><td>15–19</td><td class="s1c">1</td></tr><tr><td>20–27</td><td class="s2c">2</td></tr><tr><td>≥28</td><td class="s3c">3</td></tr>
+          <tr><td class="tr" rowspan="3"><strong>SOFA Score</strong></td><td>&lt;6</td><td class="s0c">0</td><td rowspan="3"><strong>2</strong></td></tr>
+          <tr><td>6–9</td><td class="s1c">1</td></tr><tr><td>≥10</td><td class="s2c">2</td></tr>
+          <tr><td class="tr" rowspan="2"><strong>Comorbidities</strong></td><td>0–1 مرض</td><td class="s0c">0</td><td rowspan="2"><strong>1</strong></td></tr>
+          <tr><td>≥2 أمراض</td><td class="s1c">1</td></tr>
+          <tr><td class="tr" rowspan="2"><strong>Hospital Days Before ICU</strong></td><td>0–1 يوم</td><td class="s0c">0</td><td rowspan="2"><strong>1</strong></td></tr>
+          <tr><td>≥2 أيام</td><td class="s1c">1</td></tr>
+          <tr style="background:var(--c2)!important"><td colspan="2" style="color:#fff;font-weight:800;text-align:center">المجموع الكلي | TOTAL</td><td colspan="2" style="text-align:center;font-family:var(--fd);font-size:19px;font-weight:800;color:var(--t3)">0 – 9</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="comp-box"><div class="comp-head ch1"><div class="comp-num">1</div><div><div class="comp-name">العمر | Age</div><div class="comp-sub">Max 2 points — الهشاشة الفيزيولوجية</div></div></div>
+      <div class="comp-body">
+        <div><p style="font-size:12.5px;color:var(--s6);line-height:1.85;margin-bottom:11px">تزيد احتياجات التغذية مع التقدم في العمر بسبب <span class="tt"><span class="tt-t">الهشاشة الفيزيولوجية</span><span class="tt-c">Frailty: ضعف الاحتياطيات البيولوجية يجعل المسن أكثر عرضة للضمور والضعف المناعي</span></span> وضعف الاحتياطيات البيولوجية.</p>
+          <div class="tbl"><table style="font-size:12px"><thead><tr><th>العمر</th><th>نقطة</th></tr></thead><tbody><tr><td>&lt;50 سنة</td><td class="s0c">0</td></tr><tr><td>50–74 سنة</td><td class="s1c">1</td></tr><tr><td>≥75 سنة</td><td class="s2c">2</td></tr></tbody></table></div></div>
+        <div><div class="cl c-warn"><div class="cl-ico">⚠️</div><div><div class="cl-title">خطأ شائع</div><div class="cl-text">استخدام سنة الميلاد فقط بدلاً من العمر الدقيق. 73 سنة = 1 نقطة؛ 76 سنة = 2 نقطة.</div></div></div></div>
+      </div>
+    </div>
+
+    <div class="comp-box"><div class="comp-head ch2"><div class="comp-num">2</div><div><div class="comp-name">APACHE II Score</div><div class="comp-sub">Max 3 points — مقياس شدة المرض الحاد</div></div></div>
+      <div class="comp-body">
+        <div><p style="font-size:12.5px;color:var(--s6);line-height:1.85;margin-bottom:11px"><span class="tt"><span class="tt-t">APACHE II</span><span class="tt-c">Acute Physiology and Chronic Health Evaluation II: 12 متغيراً فيزيولوجياً + العمر + الصحة المزمنة. نطاق 0–71.</span></span> يقيس شدة المرض. هو المتغير الأعلى وزناً في mNUTRIC.</p>
+          <div class="tbl"><table style="font-size:12px"><thead><tr><th>APACHE II</th><th>نقطة</th></tr></thead><tbody><tr><td>&lt;15</td><td class="s0c">0</td></tr><tr><td>15–19</td><td class="s1c">1</td></tr><tr><td>20–27</td><td class="s2c">2</td></tr><tr><td>≥28</td><td class="s3c">3</td></tr></tbody></table></div></div>
+        <div>
+          <div class="cl c-dng"><div class="cl-ico">❌</div><div><div class="cl-title">خطأ شائع</div><div class="cl-text">الخلط بين APACHE II وAPACHE III أو SOFA. استخدم APACHE II تحديداً.</div></div></div>
+          <div class="pearl" style="margin-top:10px"><div class="pearl-ico">💎</div><div><div class="pearl-title">PEARL</div><div class="pearl-text" style="font-size:12px">APACHE II موجود في معظم ملفات دخول ICU. لا تُقدِّره — احصل على القيمة الفعلية.</div></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="comp-box"><div class="comp-head ch3"><div class="comp-num">3</div><div><div class="comp-name">SOFA Score</div><div class="comp-sub">Max 2 points — مقياس قصور الأعضاء</div></div></div>
+      <div class="comp-body">
+        <div><p style="font-size:12.5px;color:var(--s6);line-height:1.85;margin-bottom:11px"><span class="tt"><span class="tt-t">SOFA</span><span class="tt-c">Sequential Organ Failure Assessment: رئة (P/F) · كلى (Cr/UO) · كبد (Bili) · تخثر (Plt) · عصبي (GCS) · قلب (MAP/Vaso)</span></span> يعكس الالتهاب الجهازي وقصور الأعضاء.</p>
+          <div class="tbl"><table style="font-size:12px"><thead><tr><th>SOFA</th><th>نقطة</th></tr></thead><tbody><tr><td>&lt;6</td><td class="s0c">0</td></tr><tr><td>6–9</td><td class="s1c">1</td></tr><tr><td>≥10</td><td class="s2c">2</td></tr></tbody></table></div></div>
+        <div>
+          <div class="cl c-inf"><div class="cl-ico">📌</div><div><div class="cl-title">مكونات SOFA سريعاً</div><div class="cl-text" style="font-size:11.5px">P/F (رئة) · Creatinine/UO (كلى) · Bilirubin (كبد) · Platelets (تخثر) · GCS (عصبي) · MAP/Vasopressors (قلب)</div></div></div>
+          <div class="cl c-warn" style="margin-top:10px"><div class="cl-ico">⏰</div><div><div class="cl-title">التوقيت</div><div class="cl-text">استخدم قيمة الدخول أو أعلى قيمة في أول 24h. وثّق التاريخ دائماً.</div></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="comp-box"><div class="comp-head ch4"><div class="comp-num">4</div><div><div class="comp-name">Comorbidities — الأمراض المصاحبة</div><div class="comp-sub">Max 1 point — عدد الأمراض المزمنة</div></div></div>
+      <div class="comp-body">
+        <div><p style="font-size:12.5px;color:var(--s6);line-height:1.85;margin-bottom:11px">أمثلة: السكري · قصور القلب · CKD · السرطان · أمراض الكبد · COPD.</p>
+          <div class="tbl"><table style="font-size:12px"><thead><tr><th>عدد الأمراض</th><th>نقطة</th></tr></thead><tbody><tr><td>0–1 مرض</td><td class="s0c">0</td></tr><tr><td>≥2 أمراض</td><td class="s1c">1</td></tr></tbody></table></div></div>
+        <div><div class="cl c-dng"><div class="cl-ico">❌</div><div><div class="cl-title">⚠️ خطأ شائع جداً</div><div class="cl-text"><strong>لا تحتسب سبب الإدخال الرئيسي</strong> (إنتان، كسر) ضمن الأمراض المصاحبة. يُحتسب فقط الأمراض المزمنة الموثقة مسبقاً.</div></div></div></div>
+      </div>
+    </div>
+
+    <div class="comp-box"><div class="comp-head ch5"><div class="comp-num">5</div><div><div class="comp-name">Hospital Days Before ICU</div><div class="comp-sub">Max 1 point — أيام الإقامة قبل ICU</div></div></div>
+      <div class="comp-body">
+        <div><p style="font-size:12.5px;color:var(--s6);line-height:1.85;margin-bottom:11px">كل يوم إضافي في المستشفى قبل ICU يزيد خطر Hospital-Acquired Malnutrition.</p>
+          <div class="tbl"><table style="font-size:12px"><thead><tr><th>أيام قبل ICU</th><th>نقطة</th></tr></thead><tbody><tr><td>0–1 يوم</td><td class="s0c">0</td></tr><tr><td>≥2 أيام</td><td class="s1c">1</td></tr></tbody></table></div></div>
+        <div><div class="cl c-ok"><div class="cl-ico">✅</div><div><div class="cl-title">مثال عملي</div><div class="cl-text">مريض دخل السبت → نُقل لـ ICU الثلاثاء = 3 أيام → <strong>1 نقطة</strong>. دخول مباشر من الطوارئ = 0 أيام → <strong>0 نقطة</strong>.</div></div></div></div>
+      </div>
+    </div>
+
+    <div style="margin-top:26px;text-align:center"><button class="btn btn-teal" onclick="goTo('calculator')">التالي: جرّب الحاسبة التفاعلية ←</button></div>
+  </div>
+</section>
+
+<!-- ═══════════ CALCULATOR ═══════════ -->
+<section class="sec" id="sec-calculator">
+  <div class="wrap">
+    <div class="eyebrow">الأداة التفاعلية</div>
+    <div class="sec-title">الحاسبة التفاعلية</div>
+    <div class="sec-sub">أدخل بيانات المريض واحصل على النتيجة والتوصيات السريرية فوراً</div>
+
+    <div class="calc-wrap">
+      <div class="calc-head">
+        <div class="calc-head-tag">🧮 mNUTRIC SCORE CALCULATOR</div>
+        <h2>حاسبة النقاط الرسمية</h2>
+        <p>Heyland et al. 2016 · ASPEN/ESPEN Guidelines 2024</p>
+      </div>
+      <div class="calc-body">
+        <div class="calc-grid">
+          <!-- AGE -->
+          <div class="cf" id="cf-age">
+            <div class="cf-lbl"><span>🧓 العمر | Age</span><span class="cf-pts" id="cp-age">0</span></div>
+            <div class="ropts">
+              <div class="ropt" id="ao0" onclick="pick('age',0,0,'ao',3)"><div class="ro-radio"></div><span class="ro-txt">&lt;50 سنة</span><span class="ro-pts" style="background:#f0fdf4;color:#15803d">0 pts</span></div>
+              <div class="ropt" id="ao1" onclick="pick('age',1,1,'ao',3)"><div class="ro-radio"></div><span class="ro-txt">50–74 سنة</span><span class="ro-pts" style="background:#fffbeb;color:#92400e">1 pt</span></div>
+              <div class="ropt" id="ao2" onclick="pick('age',2,2,'ao',3)"><div class="ro-radio"></div><span class="ro-txt">≥75 سنة</span><span class="ro-pts" style="background:#fff7ed;color:#9a3412">2 pts</span></div>
+            </div>
+          </div>
+          <!-- APACHE -->
+          <div class="cf" id="cf-apache">
+            <div class="cf-lbl"><span>📊 APACHE II</span><span class="cf-pts" id="cp-apache">0</span></div>
+            <div class="ropts">
+              <div class="ropt" id="ap0" onclick="pick('apache',0,0,'ap',4)"><div class="ro-radio"></div><span class="ro-txt">&lt;15</span><span class="ro-pts" style="background:#f0fdf4;color:#15803d">0 pts</span></div>
+              <div class="ropt" id="ap1" onclick="pick('apache',1,1,'ap',4)"><div class="ro-radio"></div><span class="ro-txt">15–19</span><span class="ro-pts" style="background:#fffbeb;color:#92400e">1 pt</span></div>
+              <div class="ropt" id="ap2" onclick="pick('apache',2,2,'ap',4)"><div class="ro-radio"></div><span class="ro-txt">20–27</span><span class="ro-pts" style="background:#fff7ed;color:#9a3412">2 pts</span></div>
+              <div class="ropt" id="ap3" onclick="pick('apache',3,3,'ap',4)"><div class="ro-radio"></div><span class="ro-txt">≥28</span><span class="ro-pts" style="background:#fff1f2;color:#be123c">3 pts</span></div>
+            </div>
+          </div>
+          <!-- SOFA -->
+          <div class="cf" id="cf-sofa">
+            <div class="cf-lbl"><span>🫀 SOFA Score</span><span class="cf-pts" id="cp-sofa">0</span></div>
+            <div class="ropts">
+              <div class="ropt" id="so0" onclick="pick('sofa',0,0,'so',3)"><div class="ro-radio"></div><span class="ro-txt">&lt;6</span><span class="ro-pts" style="background:#f0fdf4;color:#15803d">0 pts</span></div>
+              <div class="ropt" id="so1" onclick="pick('sofa',1,1,'so',3)"><div class="ro-radio"></div><span class="ro-txt">6–9</span><span class="ro-pts" style="background:#fffbeb;color:#92400e">1 pt</span></div>
+              <div class="ropt" id="so2" onclick="pick('sofa',2,2,'so',3)"><div class="ro-radio"></div><span class="ro-txt">≥10</span><span class="ro-pts" style="background:#fff7ed;color:#9a3412">2 pts</span></div>
+            </div>
+          </div>
+          <!-- COMORBID -->
+          <div class="cf" id="cf-comorbid">
+            <div class="cf-lbl"><span>🦠 الأمراض المصاحبة</span><span class="cf-pts" id="cp-comorbid">0</span></div>
+            <div class="ropts">
+              <div class="ropt" id="co0" onclick="pick('comorbid',0,0,'co',2)"><div class="ro-radio"></div><span class="ro-txt">0–1 مرض مزمن</span><span class="ro-pts" style="background:#f0fdf4;color:#15803d">0 pts</span></div>
+              <div class="ropt" id="co1" onclick="pick('comorbid',1,1,'co',2)"><div class="ro-radio"></div><span class="ro-txt">≥2 أمراض مزمنة</span><span class="ro-pts" style="background:#fffbeb;color:#92400e">1 pt</span></div>
+            </div>
+          </div>
+          <!-- HOSP DAYS -->
+          <div class="cf" id="cf-hosp" style="grid-column:1/-1">
+            <div class="cf-lbl"><span>📅 أيام الإقامة قبل ICU</span><span class="cf-pts" id="cp-hosp">0</span></div>
+            <div class="ropts" style="display:grid;grid-template-columns:1fr 1fr;gap:7px">
+              <div class="ropt" id="hd0" onclick="pick('hosp',0,0,'hd',2)"><div class="ro-radio"></div><span class="ro-txt">0–1 يوم (دخول مباشر)</span><span class="ro-pts" style="background:#f0fdf4;color:#15803d">0 pts</span></div>
+              <div class="ropt" id="hd1" onclick="pick('hosp',1,1,'hd',2)"><div class="ro-radio"></div><span class="ro-txt">≥2 أيام قبل ICU</span><span class="ro-pts" style="background:#fffbeb;color:#92400e">1 pt</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SCORE DISPLAY -->
+        <div class="score-disp">
+          <div class="score-lbl">mNUTRIC TOTAL SCORE</div>
+          <span class="score-num" id="sNum">—</span>
+          <div class="gauge-wrap" style="margin-top:14px">
+            <div class="gauge-bar"><div class="gauge-pin" id="gPin" style="left:0;display:none"></div></div>
+            <div class="gauge-labels"><span>0</span><span>2</span><span>4 LOW</span><span>5 HIGH</span><span>7</span><span>9</span></div>
+          </div>
+          <div class="score-chips">
+            <span class="chip" id="ck-age">AGE: —</span>
+            <span class="chip" id="ck-apache">APACHE: —</span>
+            <span class="chip" id="ck-sofa">SOFA: —</span>
+            <span class="chip" id="ck-comorbid">COMORBID: —</span>
+            <span class="chip" id="ck-hosp">HOSP DAYS: —</span>
+          </div>
+          <div class="score-badge sb-p" id="sBadge">أدخل جميع البيانات</div>
+          <div class="rec-panel" id="recP">
+            <div class="rec-head">📋 CLINICAL NUTRITION RECOMMENDATIONS</div>
+            <div id="recC"></div>
+          </div>
+        </div>
+      </div>
+      <div class="calc-foot">
+        <button class="btn btn-outline" onclick="resetCalc()">↺ إعادة ضبط</button>
+        <button class="btn btn-teal" onclick="goTo('cases')">جرّب الحالات ←</button>
+      </div>
+    </div>
+
+    <hr class="rule" style="margin-top:34px">
+    <div class="eyebrow" style="margin-bottom:7px">تفسير النتائج</div>
+    <div class="risk-row">
+      <div class="rp rp-low">
+        <span class="rp-score">0–4</span>
+        <div class="rp-name">✅ LOW RISK — خطر منخفض</div>
+        <ul class="rp-list"><li>EN خلال <strong>24–48h</strong></li><li><strong>20–25 kcal/kg/day</strong></li><li>بروتين: <strong>1.2–1.5 g/kg/day</strong></li><li>تغذية معوية معيارية</li><li>إعادة تقييم أسبوعياً</li></ul>
+      </div>
+      <div class="rp rp-high">
+        <span class="rp-score">5–9</span>
+        <div class="rp-name">⚠️ HIGH RISK — خطر عالٍ</div>
+        <ul class="rp-list"><li>EN مبكرة خلال <strong>24h</strong></li><li><strong>25–30 kcal/kg/day</strong></li><li>بروتين: <strong>1.5–2.0 g/kg/day</strong></li><li>هدف: <strong>≥80%</strong> من الاحتياجات</li><li>مراقبة مكثفة للإلكتروليتات</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- ═══════════ CASES ═══════════ -->
+<section class="sec" id="sec-cases">
+  <div class="wrap">
+    <div class="eyebrow">التدريب العملي</div>
+    <div class="sec-title">الحالات السريرية التفاعلية</div>
+    <div class="sec-sub">5 حالات محاكاة — احسب النقاط واتخذ قرارات سريرية حقيقية</div>
+
+    <!-- CASE 1 -->
+    <div class="case-card" id="cc1">
+      <div class="case-head" onclick="toggleCase('1')">
+        <div class="case-ava">🦠</div>
+        <div class="case-info"><div class="case-title">الحالة 1: إنتان شديد | Severe Sepsis</div><div class="case-meta">ذكر · 68 سنة · جناح طبي ← ICU بعد يومين</div></div>
+        <span class="case-st cs-idle" id="cst1">لم يُبدأ</span>
+      </div>
+      <div class="case-body" id="cb1">
+        <p style="font-size:13px;color:var(--s6);line-height:1.9">مريض ذكر، 68 سنة، إنتان شديد من مصدر رئوي. حُوِّل لـ ICU بعد يومين من الجناح الطبي. لديه سكري نوع 2 وارتفاع ضغط دم.</p>
+        <div class="vitals">
+          <div class="vit"><span class="vit-val">68</span><div class="vit-lbl">العمر (سنة)</div></div>
+          <div class="vit"><span class="vit-val">22</span><div class="vit-lbl">APACHE II</div></div>
+          <div class="vit"><span class="vit-val">7</span><div class="vit-lbl">SOFA</div></div>
+          <div class="vit"><span class="vit-val">2</span><div class="vit-lbl">Comorbidities</div></div>
+          <div class="vit"><span class="vit-val">2d</span><div class="vit-lbl">Hosp Days</div></div>
+        </div>
+        <div class="q-area">
+          <div class="q-txt">❓ ما هو mNUTRIC Score لهذا المريض؟</div>
+          <div class="ans-grid" id="ag1">
+            <button class="ans-btn" onclick="ansCase(1,0,false)">النقاط = 4 — LOW RISK</button>
+            <button class="ans-btn" onclick="ansCase(1,1,true)">النقاط = 6 — HIGH RISK</button>
+            <button class="ans-btn" onclick="ansCase(1,2,false)">النقاط = 5 — HIGH RISK</button>
+            <button class="ans-btn" onclick="ansCase(1,3,false)">النقاط = 3 — LOW RISK</button>
+          </div>
+          <div class="fb" id="fb1"></div>
+          <div id="det1" style="display:none;margin-top:12px">
+            <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin-bottom:10px">
+              <div style="background:var(--s0);border:1px solid var(--s2);border-radius:var(--r8);padding:9px;text-align:center;font-size:11px"><div style="font-weight:800;color:var(--t6)">العمر 68</div><div style="color:var(--s5)">50–74 → <strong>1</strong></div></div>
+              <div style="background:#fff7ed;border:1px solid #fed7aa;border-radius:var(--r8);padding:9px;text-align:center;font-size:11px"><div style="font-weight:800;color:#9a3412">APACHE 22</div><div style="color:var(--s5)">20–27 → <strong>2</strong></div></div>
+              <div style="background:#fffbeb;border:1px solid var(--g2);border-radius:var(--r8);padding:9px;text-align:center;font-size:11px"><div style="font-weight:800;color:#92400e">SOFA 7</div><div style="color:var(--s5)">6–9 → <strong>1</strong></div></div>
+              <div style="background:#fffbeb;border:1px solid var(--g2);border-radius:var(--r8);padding:9px;text-align:center;font-size:11px"><div style="font-weight:800;color:#92400e">2 أمراض</div><div style="color:var(--s5)">≥2 → <strong>1</strong></div></div>
+              <div style="background:#fffbeb;border:1px solid var(--g2);border-radius:var(--r8);padding:9px;text-align:center;font-size:11px"><div style="font-weight:800;color:#92400e">2 أيام</div><div style="color:var(--s5)">≥2 → <strong>1</strong></div></div>
+            </div>
+            <div style="background:var(--r1);border:1.5px solid #fca5a5;border-radius:var(--r12);padding:14px;text-align:center">
+              <div style="font-family:var(--fd);font-size:26px;font-weight:800;color:#dc2626">6 — HIGH RISK ⚠️</div>
+              <div style="font-size:12px;color:#9f1239;margin-top:7px;line-height:1.7">1+2+1+1+1 = 6. EN خلال 24h. هدف 25–30 kcal/kg/day، بروتين 1.5–2.0 g/kg/day. مراقبة مستمرة للجلوكوز والتحمل.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CASE 2 -->
+    <div class="case-card" id="cc2">
+      <div class="case-head" onclick="toggleCase('2')">
+        <div class="case-ava">🔪</div>
+        <div class="case-info"><div class="case-title">الحالة 2: جراحة قلب مفتوح | Post-Cardiac Surgery</div><div class="case-meta">أنثى · 42 سنة · غرفة عمليات ← ICU مباشرة</div></div>
+        <span class="case-st cs-idle" id="cst2">لم يُبدأ</span>
+      </div>
+      <div class="case-body" id="cb2">
+        <p style="font-size:13px;color:var(--s6);line-height:1.9">مريضة 42 سنة، دخلت ICU مباشرة من غرفة العمليات بعد إصلاح صمام تاجي. لا أمراض مزمنة.</p>
+        <div class="vitals">
+          <div class="vit"><span class="vit-val">42</span><div class="vit-lbl">العمر</div></div>
+          <div class="vit"><span class="vit-val">12</span><div class="vit-lbl">APACHE II</div></div>
+          <div class="vit"><span class="vit-val">4</span><div class="vit-lbl">SOFA</div></div>
+          <div class="vit"><span class="vit-val">0</span><div class="vit-lbl">Comorbidities</div></div>
+          <div class="vit"><span class="vit-val">0d</span><div class="vit-lbl">Hosp Days</div></div>
+        </div>
+        <div class="q-area">
+          <div class="q-txt">❓ ما التصنيف الصحيح لهذه المريضة؟</div>
+          <div class="ans-grid" id="ag2">
+            <button class="ans-btn" onclick="ansCase(2,0,false)">نقاط = 2 — LOW RISK</button>
+            <button class="ans-btn" onclick="ansCase(2,1,true)">نقاط = 0 — LOW RISK</button>
+            <button class="ans-btn" onclick="ansCase(2,2,false)">نقاط = 1 — LOW RISK</button>
+            <button class="ans-btn" onclick="ansCase(2,3,false)">نقاط = 5 — HIGH RISK</button>
+          </div>
+          <div class="fb" id="fb2"></div>
+          <div id="det2" style="display:none;margin-top:12px">
+            <div style="background:var(--n1);border:1.5px solid #86efac;border-radius:var(--r12);padding:14px;text-align:center">
+              <div style="font-family:var(--fd);font-size:26px;font-weight:800;color:#16a34a">0 — LOW RISK ✅</div>
+              <div style="font-size:12px;color:#166534;margin-top:7px">جميع المتغيرات = 0. تغذية معوية معيارية خلال 24–48h كافية.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CASE 3 -->
+    <div class="case-card" id="cc3">
+      <div class="case-head" onclick="toggleCase('3')">
+        <div class="case-ava">💔</div>
+        <div class="case-info"><div class="case-title">الحالة 3: صدمة قلبية | Cardiogenic Shock</div><div class="case-meta">أنثى · 79 سنة · طوارئ ← ICU مباشرة</div></div>
+        <span class="case-st cs-idle" id="cst3">لم يُبدأ</span>
+      </div>
+      <div class="case-body" id="cb3">
+        <p style="font-size:13px;color:var(--s6);line-height:1.9">أنثى، 79 سنة، احتشاء عضلة قلب حاد + صدمة قلبية. دخلت ICU مباشرة. لديها DM + HTN + قصور قلب مزمن.</p>
+        <div class="vitals">
+          <div class="vit"><span class="vit-val">79</span><div class="vit-lbl">العمر</div></div>
+          <div class="vit"><span class="vit-val">31</span><div class="vit-lbl">APACHE II</div></div>
+          <div class="vit"><span class="vit-val">12</span><div class="vit-lbl">SOFA</div></div>
+          <div class="vit"><span class="vit-val">3</span><div class="vit-lbl">Comorbidities</div></div>
+          <div class="vit"><span class="vit-val">0d</span><div class="vit-lbl">Hosp Days</div></div>
+        </div>
+        <div class="q-area">
+          <div class="q-txt">❓ احسب mNUTRIC Score — ما الأولوية؟</div>
+          <div class="ans-grid" id="ag3">
+            <button class="ans-btn" onclick="ansCase(3,0,false)">نقاط = 5 — HIGH RISK</button>
+            <button class="ans-btn" onclick="ansCase(3,1,false)">نقاط = 7 — HIGH RISK</button>
+            <button class="ans-btn" onclick="ansCase(3,2,true)">نقاط = 8 — HIGH RISK (حرج)</button>
+            <button class="ans-btn" onclick="ansCase(3,3,false)">نقاط = 6 — HIGH RISK</button>
+          </div>
+          <div class="fb" id="fb3"></div>
+          <div id="det3" style="display:none;margin-top:12px">
+            <div style="background:var(--r1);border:1.5px solid #fca5a5;border-radius:var(--r12);padding:14px;text-align:center">
+              <div style="font-family:var(--fd);font-size:26px;font-weight:800;color:#dc2626">8 — HIGH RISK 🔴 أعلى خطر</div>
+              <div style="font-size:12px;color:#9f1239;margin-top:7px;line-height:1.7">2+3+2+1+0 = 8. ابدأ EN فور استقرار همودينامي. إذا تعذّر EN: PN مبكراً. مراقبة فائقة للجلوكوز والإلكتروليتات ومخاطر Refeeding Syndrome.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CASE 4 -->
+    <div class="case-card" id="cc4">
+      <div class="case-head" onclick="toggleCase('4')">
+        <div class="case-ava">🚗</div>
+        <div class="case-info"><div class="case-title">الحالة 4: رضح متعدد | Polytrauma</div><div class="case-meta">ذكر · 35 سنة · حادث مروري ← ICU مباشرة</div></div>
+        <span class="case-st cs-idle" id="cst4">لم يُبدأ</span>
+      </div>
+      <div class="case-body" id="cb4">
+        <p style="font-size:13px;color:var(--s6);line-height:1.9">ذكر، 35 سنة، رضح متعدد: كسور أضلاع + رضّ رئوي + إصابة دماغية رضحية خفيفة. دخول مباشر من الطوارئ. لا أمراض مزمنة.</p>
+        <div class="vitals">
+          <div class="vit"><span class="vit-val">35</span><div class="vit-lbl">العمر</div></div>
+          <div class="vit"><span class="vit-val">25</span><div class="vit-lbl">APACHE II</div></div>
+          <div class="vit"><span class="vit-val">8</span><div class="vit-lbl">SOFA</div></div>
+          <div class="vit"><span class="vit-val">0</span><div class="vit-lbl">Comorbidities</div></div>
+          <div class="vit"><span class="vit-val">0d</span><div class="vit-lbl">Hosp Days</div></div>
+        </div>
+        <div class="q-area">
+          <div class="q-txt">❓ ما تصنيف هذا المريض ومتى تبدأ التغذية؟</div>
+          <div class="ans-grid" id="ag4">
+            <button class="ans-btn" onclick="ansCase(4,0,false)">نقاط = 2 — LOW RISK</button>
+            <button class="ans-btn" onclick="ansCase(4,1,true)">نقاط = 3 — LOW RISK، ابدأ EN 24–48h</button>
+            <button class="ans-btn" onclick="ansCase(4,2,false)">نقاط = 5 — HIGH RISK</button>
+            <button class="ans-btn" onclick="ansCase(4,3,false)">نقاط = 4 — LOW RISK</button>
+          </div>
+          <div class="fb" id="fb4"></div>
+          <div id="det4" style="display:none;margin-top:12px">
+            <div style="background:var(--n1);border:1.5px solid #86efac;border-radius:var(--r12);padding:14px;text-align:center">
+              <div style="font-family:var(--fd);font-size:26px;font-weight:800;color:#16a34a">3 — LOW RISK ✅</div>
+              <div style="font-size:12px;color:#166534;margin-top:7px;line-height:1.7">0+2+1+0+0 = 3. رغم شدة الرضح، يظل LOW RISK. ابدأ EN خلال 24–48h بعد الاستقرار الهمودينامي. راقب تحمّل التغذية مع الرضّ الرئوي.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CASE 5 -->
+    <div class="case-card" id="cc5">
+      <div class="case-head" onclick="toggleCase('5')">
+        <div class="case-ava">🫘</div>
+        <div class="case-info"><div class="case-title">الحالة 5: قصور كلوي حاد فوق مزمن | AKI on CKD</div><div class="case-meta">ذكر · 61 سنة · جناح الباطنية ← ICU بعد 4 أيام</div></div>
+        <span class="case-st cs-idle" id="cst5">لم يُبدأ</span>
+      </div>
+      <div class="case-body" id="cb5">
+        <p style="font-size:13px;color:var(--s6);line-height:1.9">ذكر، 61 سنة، AKI Stage 3 فوق CKD Stage 3. حُوِّل من الجناح بعد 4 أيام. لديه CKD + DM2.</p>
+        <div class="vitals">
+          <div class="vit"><span class="vit-val">61</span><div class="vit-lbl">العمر</div></div>
+          <div class="vit"><span class="vit-val">18</span><div class="vit-lbl">APACHE II</div></div>
+          <div class="vit"><span class="vit-val">9</span><div class="vit-lbl">SOFA</div></div>
+          <div class="vit"><span class="vit-val">2</span><div class="vit-lbl">Comorbidities</div></div>
+          <div class="vit"><span class="vit-val">4d</span><div class="vit-lbl">Hosp Days</div></div>
+        </div>
+        <div class="q-area">
+          <div class="q-txt">❓ احسب النقاط — ما خصوصية التغذية مع القصور الكلوي؟</div>
+          <div class="ans-grid" id="ag5">
+            <button class="ans-btn" onclick="ansCase(5,0,false)">نقاط = 3 — LOW RISK</button>
+            <button class="ans-btn" onclick="ansCase(5,1,false)">نقاط = 4 — LOW RISK</button>
+            <button class="ans-btn" onclick="ansCase(5,2,true)">نقاط = 5 — HIGH RISK، تعديل بروتين</button>
+            <button class="ans-btn" onclick="ansCase(5,3,false)">نقاط = 6 — HIGH RISK</button>
+          </div>
+          <div class="fb" id="fb5"></div>
+          <div id="det5" style="display:none;margin-top:12px">
+            <div style="background:var(--r1);border:1.5px solid #fca5a5;border-radius:var(--r12);padding:14px;text-align:center">
+              <div style="font-family:var(--fd);font-size:26px;font-weight:800;color:#dc2626">5 — HIGH RISK ⚠️</div>
+              <div style="font-size:12px;color:#9f1239;margin-top:7px;line-height:1.7">1+1+1+1+1 = 5. HIGH RISK. بدون غسيل: بروتين 0.8–1.2 g/kg/day. مع CRRT: 1.5–2.5 g/kg/day لتعويض الخسائر. (ASPEN/ESPEN 2023)</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ FLOWCHARTS ═══════════ -->
+<section class="sec" id="sec-flowcharts">
+  <div class="wrap">
+    <div class="eyebrow">الخوارزميات التفاعلية</div>
+    <div class="sec-title">مسارات القرار السريري</div>
+    <div class="sec-sub">اضغط على كل خطوة لعرض التفاصيل والإرشادات</div>
+
+    <div class="flow-box">
+      <div class="flow-head"><div class="flow-head-ico">🔀</div>مسار تطبيق mNUTRIC Score في ICU</div>
+      <div class="flow-body">
+        <div class="flow-step" onclick="tFlow(this)"><div class="flow-num">1</div><div><div class="flow-step-title">دخول المريض لـ ICU أو HDU</div><div class="flow-step-sub">ICU/HDU Admission within 48 hours</div></div></div>
+        <div class="flow-detail">خلال أول <strong>24–48 ساعة</strong> من الدخول. كلما بكّرت كان القرار أدق. ادمج التقييم في نموذج الدخول الرسمي.</div>
+        <div class="flow-arr">↓</div>
+        <div class="flow-step" onclick="tFlow(this)"><div class="flow-num">2</div><div><div class="flow-step-title">اجمع البيانات الخمسة من الملف الطبي</div><div class="flow-step-sub">Age · APACHE II · SOFA · Comorbidities · Hospital Days</div></div></div>
+        <div class="flow-detail"><strong>مصادر البيانات:</strong><br>• العمر: بطاقة الهوية أو ملف الإدخال<br>• APACHE II: ورقة دخول ICU أو من ICU resident<br>• SOFA: التقرير اليومي (دخول أو أعلى قيمة خلال 24h)<br>• الأمراض المصاحبة: الأمراض المزمنة فقط — لا تعدّ سبب الإدخال<br>• أيام الإقامة: من دخول المستشفى إلى دخول ICU</div>
+        <div class="flow-arr">↓</div>
+        <div class="flow-step" onclick="tFlow(this)"><div class="flow-num">3</div><div><div class="flow-step-title">احسب النقاط وفق الجدول الرسمي</div><div class="flow-step-sub">Score each variable — Total: 0–9 points</div></div></div>
+        <div class="flow-detail">استخدم الجدول الرسمي أو الحاسبة التفاعلية. اجمع نقاط المتغيرات الخمسة للحصول على المجموع 0–9.</div>
+        <div class="flow-arr">↓</div>
+        <div class="flow-step" onclick="tFlow(this)"><div class="flow-num">4</div><div><div class="flow-step-title">صنِّف وابدأ التغذية المناسبة</div><div class="flow-step-sub">LOW RISK (0–4) vs HIGH RISK (5–9)</div></div></div>
+        <div class="flow-detail">
+          <div class="branches" style="margin:0">
+            <div class="branch b-yes"><span class="b-lbl">LOW RISK (0–4)</span>EN خلال 24–48h<br>20–25 kcal/kg/day<br>بروتين 1.2–1.5 g/kg/day</div>
+            <div class="branch b-no"><span class="b-lbl">HIGH RISK (5–9)</span>EN مبكرة خلال 24h<br>25–30 kcal/kg/day<br>بروتين 1.5–2.0 g/kg/day<br>هدف ≥80%</div>
+          </div>
+        </div>
+        <div class="flow-arr">↓</div>
+        <div class="flow-step" onclick="tFlow(this)"><div class="flow-num">5</div><div><div class="flow-step-title">وثِّق وأبلغ الفريق ← أعِد التقييم أسبوعياً</div><div class="flow-step-sub">Document in EMR · Notify Team · Reassess Weekly</div></div></div>
+        <div class="flow-detail">سجِّل النتيجة فوراً في EMR. أبلغ الطبيب المعالج والتمريض. أسباب إعادة التقييم الفوري: تغيّر SOFA ≥2 · إنتان جديد · بدء/وقف الديالسيس · تدهور همودينامي.</div>
+      </div>
+    </div>
+
+    <div class="flow-box" style="margin-top:18px">
+      <div class="flow-head"><div class="flow-head-ico">🥛</div>خوارزمية بدء التغذية المعوية في ICU</div>
+      <div class="flow-body">
+        <div class="decision">⬟ هل المريض همودينامياً مستقر؟<br><small style="font-size:11px">(MAP ≥65 mmHg مع/بدون جرعات منخفضة من الضاغطات)</small></div>
+        <div class="branches">
+          <div class="branch b-yes"><span class="b-lbl">✅ نعم</span>ابدأ EN خلال 24–48h<br>10–20 mL/h كبداية<br>زد تدريجياً كل 4–6h</div>
+          <div class="branch b-no"><span class="b-lbl">❌ لا / صدمة</span>أوقف EN مؤقتاً<br>Trophic EN قد تُقبل<br>أعِد تقييم الاستقرار</div>
+        </div>
+        <div class="flow-arr" style="margin-top:12px">↓</div>
+        <div class="decision" style="margin-top:10px">⬟ توجد موانع للتغذية المعوية؟</div>
+        <div class="branches">
+          <div class="branch b-no"><span class="b-lbl">⚠️ موانع EN</span>انسداد معوي · ناسور عالٍ<br>نقص تروية معوي حاد<br>→ فكّر في PN مبكراً</div>
+          <div class="branch b-yes"><span class="b-lbl">✅ لا موانع</span>استمر في EN<br>راقب التحمّل يومياً<br>مخلفات كل 4–6h</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="flow-box" style="margin-top:18px;border-color:#fca5a5">
+      <div class="flow-head" style="background:linear-gradient(135deg,#7c2d12,#9a3412)"><div class="flow-head-ico">⚡</div>الوقاية من متلازمة الحصة الغذائية | Refeeding Syndrome</div>
+      <div class="flow-body">
+        <div class="cl c-dng" style="margin:0 0 14px"><div class="cl-ico">⚠️</div><div><div class="cl-title">ما هي Refeeding Syndrome؟</div><div class="cl-text">اضطرابات أيضية حادة عند البدء بالتغذية بعد صيام مطوّل. أبرزها نقص الفوسفات (Hypophosphatemia) الذي قد يؤدي لفشل قلبي تنفسي.</div></div></div>
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px">
+          <div class="cl c-dng" style="margin:0;flex-direction:column"><div class="cl-title">🔴 مؤشرات الخطر</div><ul class="cl-text" style="padding-right:13px;line-height:2"><li>BMI &lt;16 kg/m²</li><li>فقدان &gt;15% وزن في 3–6 أشهر</li><li>صيام ≥5 أيام</li><li>إلكتروليتات منخفضة مسبقاً</li></ul></div>
+          <div class="cl c-warn" style="margin:0;flex-direction:column"><div class="cl-title">⚠️ الإجراء الوقائي</div><ul class="cl-text" style="padding-right:13px;line-height:2"><li>ابدأ بـ 10 kcal/kg/day</li><li>زد تدريجياً 4–7 أيام</li><li>Thiamine 100–300 mg/day</li><li>راقب الإلكتروليتات يومياً</li></ul></div>
+          <div class="cl c-ok" style="margin:0;flex-direction:column"><div class="cl-title">✅ الرصد المطلوب</div><ul class="cl-text" style="padding-right:13px;line-height:2"><li>Phosphate (فوسفات)</li><li>Magnesium (مغنيسيوم)</li><li>Potassium (بوتاسيوم)</li><li>Glucose (جلوكوز)</li></ul></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ QUIZ ═══════════ -->
+<section class="sec" id="sec-quiz">
+  <div class="wrap">
+    <div class="eyebrow">تقييم المعرفة</div>
+    <div class="sec-title">اختبار المعرفة</div>
+    <div class="sec-sub">10 أسئلة متعددة الاختيار مع شرح علمي فوري</div>
+
+    <div class="quiz-wrap" id="qWrap">
+      <div class="qz-head">
+        <div><div class="qz-title">mNUTRIC Score — Knowledge Quiz</div><div class="qz-info">السؤال <span id="qCur">1</span> / <span id="qTot">10</span></div></div>
+        <div class="qz-score" id="qSc">0</div>
+      </div>
+      <div class="qz-prog"><div class="qz-prog-fill" id="qPrg" style="width:10%"></div></div>
+      <div class="qz-body">
+        <div class="qz-qnum" id="qNm">السؤال 1</div>
+        <div class="qz-qtxt" id="qTxt"></div>
+        <div class="qz-opts" id="qOpts"></div>
+        <div class="qz-exp" id="qExp"><div class="qz-exp-title">EXPLANATION</div><div class="qz-exp-txt" id="qExpTxt"></div></div>
+      </div>
+      <div class="qz-foot">
+        <button class="qnav" id="qPrev" onclick="qNav(-1)" disabled>← السابق</button>
+        <button class="qnav prim" id="qNext" onclick="qNav(1)" disabled>التالي ←</button>
+      </div>
+    </div>
+
+    <div id="qRes" style="display:none;margin-top:22px">
+      <div class="results-card">
+        <div style="font-size:50px;margin-bottom:10px">🏆</div>
+        <div style="font-family:var(--fd);font-size:20px;font-weight:800;color:var(--g5);margin-bottom:7px">اكتملت الاختبار!</div>
+        <div style="font-family:var(--fd);font-size:50px;font-weight:900;color:var(--g4)" id="qFinalSc"></div>
+        <div style="font-size:14px;color:var(--s6);margin:12px 0" id="qFinalMsg"></div>
+        <button class="btn btn-teal" style="margin-top:7px" onclick="restartQuiz()">↺ إعادة الاختبار</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ INTERPRETATION ═══════════ -->
+<section class="sec" id="sec-interpretation">
+  <div class="wrap">
+    <div class="eyebrow">القسم السادس</div>
+    <div class="sec-title">تفسير النتائج</div>
+    <div style="text-align:center;padding:20px 0 28px"><button class="btn btn-teal" onclick="goTo('calculator')">🧮 اذهب للحاسبة لرؤية التفسير التفاعلي</button></div>
+    <div class="risk-row">
+      <div class="rp rp-low"><span class="rp-score">0–4</span><div class="rp-name">✅ LOW RISK</div><ul class="rp-list"><li>EN خلال 24–48h</li><li>20–25 kcal/kg/day</li><li>بروتين 1.2–1.5 g/kg/day</li><li>تغذية معوية معيارية</li></ul></div>
+      <div class="rp rp-high"><span class="rp-score">5–9</span><div class="rp-name">⚠️ HIGH RISK</div><ul class="rp-list"><li>EN مبكرة خلال 24h</li><li>25–30 kcal/kg/day</li><li>بروتين 1.5–2.0 g/kg/day</li><li>هدف ≥80% من الاحتياجات</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ CLINICAL ═══════════ -->
+<section class="sec" id="sec-clinical">
+  <div class="wrap">
+    <div class="eyebrow">القسم السابع</div>
+    <div class="sec-title">التطبيق السريري</div>
+    <div class="tbl"><table><thead><tr><th>الخطأ الشائع</th><th>العواقب</th><th>الوقاية</th></tr></thead><tbody>
+      <tr><td class="tr">احتساب سبب الإدخال الرئيسي كمرض مصاحب</td><td>رفع النقاط خطأً</td><td>الأمراض المزمنة الموثقة فقط</td></tr>
+      <tr><td class="tr">استخدام SOFA القديم</td><td>نتيجة غير دقيقة</td><td>وثّق تاريخ حساب SOFA</td></tr>
+      <tr><td class="tr">تقدير APACHE II بدون حساب</td><td>خطأ في التصنيف</td><td>استخدم حاسبة APACHE II</td></tr>
+      <tr><td class="tr">نسيان إعادة التقييم الأسبوعي</td><td>خطة غير محدّثة</td><td>تذكير في التقويم السريري</td></tr>
+      <tr><td class="tr">عدم توثيق النتيجة في الملف</td><td>انقطاع المعلومات</td><td>ادمجه في استمارة الدخول</td></tr>
+      <tr><td class="tr">تطبيق mNUTRIC على مرضى الأجنحة</td><td>نتيجة غير صالحة</td><td>استخدم NRS-2002 للأجنحة</td></tr>
+    </tbody></table></div>
+    <div class="card-grid stagger" style="margin-top:22px">
+      <div class="card"><div class="card-stripe cs-t"></div><div class="card-body"><div class="card-ico ci-t">🩸</div><div class="card-title">مراقبة الجلوكوز</div><div class="card-text">هدف 140–180 mg/dL في ICU (ASPEN 2023). تجنّب نقص السكر الحاد &lt;70 mg/dL.</div></div></div>
+      <div class="card"><div class="card-stripe cs-b"></div><div class="card-body"><div class="card-ico ci-b">🧪</div><div class="card-title">الإلكتروليتات</div><div class="card-text">راقب K · PO4 · Mg يومياً. صحِّح النقص قبل زيادة التغذية لتجنب Refeeding.</div></div></div>
+      <div class="card"><div class="card-stripe cs-g"></div><div class="card-body"><div class="card-ico ci-g">🫁</div><div class="card-title">تحمّل EN</div><div class="card-text">مخلفات معدية كل 4–6h. &gt;500 mL تستدعي مراجعة — ليست وحدها سبباً لإيقاف EN.</div></div></div>
+      <div class="card"><div class="card-stripe cs-r"></div><div class="card-body"><div class="card-ico ci-r">⚖️</div><div class="card-title">الموازنة السائلية</div><div class="card-text">احسب السعرات من محاليل الأدوية والديكستروز. سجِّل ما يُعطى فعلاً.</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ REFERENCES ═══════════ -->
+<section class="sec" id="sec-references">
+  <div class="wrap">
+    <div class="eyebrow">المراجع العلمية</div>
+    <div class="sec-title">Scientific References 2016–2026</div>
+    <div class="ref"><span class="ref-n">1.</span><span>Heyland DK, Dhaliwal R, Wang M, Day AG. <em>The Modified NUTRIC Score (mNUTRIC).</em> JPEN. 2016;40(3):330–336.</span></div>
+    <div class="ref"><span class="ref-n">2.</span><span>Rahman A, et al. <em>Further Validation of the Modified NUTRIC Tool.</em> Clin Nutr. 2016;35(1):158–162.</span></div>
+    <div class="ref"><span class="ref-n">3.</span><span>Singer P, Blaser AR, Berger MM, et al. <em>ESPEN Guideline on Clinical Nutrition in the ICU.</em> Clin Nutr. 2023;42(9):1671–1709.</span></div>
+    <div class="ref"><span class="ref-n">4.</span><span>McClave SA, Taylor BE, et al. (ASPEN/SCCM). <em>Guidelines for Nutrition Support Therapy in the Adult Critically Ill Patient.</em> JPEN. 2022;46(Suppl 1):12S–41S.</span></div>
+    <div class="ref"><span class="ref-n">5.</span><span>Compher C, Bingham AL, et al. <em>ASPEN Guidelines: Nutrition Support of ICU Patients With Hyperglycemia.</em> JPEN. 2023;47(3):272–291.</span></div>
+    <div class="ref"><span class="ref-n">6.</span><span>Knaus WA, et al. <em>APACHE II: A Severity of Disease Classification System.</em> Crit Care Med. 1985;13(10):818–829.</span></div>
+    <div class="ref"><span class="ref-n">7.</span><span>Vincent JL, et al. <em>The SOFA Score to Describe Organ Dysfunction/Failure.</em> Intensive Care Med. 1996;22(7):707–710.</span></div>
+    <div class="ref"><span class="ref-n">8.</span><span>ESPEN Intensive Care Nutrition Guidelines Update 2024. www.espen.org/guidelines</span></div>
+    <div class="ref"><span class="ref-n">9.</span><span>ASPEN Parenteral Nutrition Safety Consensus 2024. JPEN. 2024;48(2):115–145.</span></div>
+    <div class="ref"><span class="ref-n">10.</span><span>SCCM/ASPEN Adult ICU Nutrition 2025 Update. Crit Care Med. 2025;53(Suppl 1).</span></div>
+    <div class="ref"><span class="ref-n">11.</span><span>Puthucheary ZA, et al. <em>Acute Skeletal Muscle Wasting in Critical Illness.</em> JAMA. 2013;310(15):1591–1600.</span></div>
+  </div>
+</section>
+
+<!-- ═══════════ QUICK GUIDE ═══════════ -->
+<section class="sec" id="sec-quickguide">
+  <div class="wrap">
+    <div class="eyebrow">⚡ مرجع سريع</div>
+    <div class="sec-title">ICU Quick Reference Guide</div>
+    <div class="sec-sub">دليل الجيب — اطبعه وعلّقه في وحدة العناية المركزة</div>
+    <div class="qg-wrap">
+      <div style="display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:12px;position:relative">
+        <div><div style="font-family:var(--fd);font-size:19px;font-weight:800;color:var(--t3);margin-bottom:3px">⚡ mNUTRIC Score — ICU Quick Guide</div><div style="font-size:11px;color:rgba(255,255,255,.3)">Al-Kafeel Super Speciality Hospital · قسم التغذية العلاجية</div></div>
+        <div style="text-align:left;font-size:10px;color:rgba(255,255,255,.28)">ASPEN/ESPEN/SCCM 2024<br><strong style="color:var(--t4)">Mujtaba Sabah, Nutritionist</strong></div>
+      </div>
+      <div class="qg-grid">
+        <div class="qg-panel"><div class="qg-title">📋 STEP 1 · اجمع البيانات</div><ul style="padding-right:13px;font-size:12px;color:rgba(255,255,255,.62);line-height:2.2"><li>العمر من ملف المريض</li><li>APACHE II عند الدخول</li><li>SOFA (دخول أو أعلى 24h)</li><li>عدد الأمراض المزمنة المصاحبة</li><li>أيام الإقامة قبل ICU</li></ul></div>
+        <div class="qg-panel"><div class="qg-title">🧮 STEP 2 · احسب النقاط</div>
+          <table style="width:100%;font-size:11px;border-collapse:collapse">
+            <thead><tr style="background:rgba(255,255,255,.1)"><th style="padding:4px 7px;color:#fff;text-align:right">المتغير</th><th style="padding:4px 7px;color:#fff">الفئة</th><th style="padding:4px 7px;color:#fff">نقطة</th></tr></thead>
+            <tbody>
+              <tr><td style="padding:3px 7px;color:rgba(255,255,255,.65);text-align:right" rowspan="3">العمر</td><td style="padding:3px 7px;text-align:center;color:rgba(255,255,255,.5)">&lt;50/50–74/≥75</td><td style="padding:3px 7px;text-align:center"><span style="color:#4ade80">0</span>/<span style="color:#fbbf24">1</span>/<span style="color:#f87171">2</span></td></tr>
+              <tr><td style="padding:3px 7px;color:rgba(255,255,255,.65);text-align:right" rowspan="4">APACHE II</td><td style="padding:3px 7px;text-align:center;color:rgba(255,255,255,.5)">&lt;15/15–19</td><td style="padding:3px 7px;text-align:center"><span style="color:#4ade80">0</span>/<span style="color:#fbbf24">1</span></td></tr>
+              <tr><td style="padding:3px 7px;text-align:center;color:rgba(255,255,255,.5)">20–27/≥28</td><td style="padding:3px 7px;text-align:center"><span style="color:#fb923c">2</span>/<span style="color:#f87171">3</span></td></tr>
+              <tr><td style="padding:3px 7px;color:rgba(255,255,255,.65);text-align:right" rowspan="3">SOFA</td><td style="padding:3px 7px;text-align:center;color:rgba(255,255,255,.5)">&lt;6/6–9/≥10</td><td style="padding:3px 7px;text-align:center"><span style="color:#4ade80">0</span>/<span style="color:#fbbf24">1</span>/<span style="color:#f87171">2</span></td></tr>
+              <tr><td style="padding:3px 7px;color:rgba(255,255,255,.65);text-align:right">Comorbid</td><td style="padding:3px 7px;text-align:center;color:rgba(255,255,255,.5)">0–1/≥2</td><td style="padding:3px 7px;text-align:center"><span style="color:#4ade80">0</span>/<span style="color:#fbbf24">1</span></td></tr>
+              <tr><td style="padding:3px 7px;color:rgba(255,255,255,.65);text-align:right">Hosp Days</td><td style="padding:3px 7px;text-align:center;color:rgba(255,255,255,.5)">0–1/≥2</td><td style="padding:3px 7px;text-align:center"><span style="color:#4ade80">0</span>/<span style="color:#fbbf24">1</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="qg-panel"><div class="qg-title">📊 STEP 3 · فسِّر النتيجة</div>
+          <div style="background:rgba(34,197,94,.11);border:1px solid rgba(34,197,94,.22);border-radius:8px;padding:11px;margin-bottom:9px">
+            <div style="font-family:var(--fd);font-size:17px;font-weight:800;color:#4ade80">0–4 = LOW RISK ✅</div>
+            <div style="font-size:11px;color:rgba(255,255,255,.58);margin-top:5px;line-height:1.8">EN خلال 24–48h<br>20–25 kcal/kg/day<br>بروتين: 1.2–1.5 g/kg/day</div>
+          </div>
+          <div style="background:rgba(244,63,94,.11);border:1px solid rgba(244,63,94,.22);border-radius:8px;padding:11px">
+            <div style="font-family:var(--fd);font-size:17px;font-weight:800;color:#f87171">5–9 = HIGH RISK ⚠️</div>
+            <div style="font-size:11px;color:rgba(255,255,255,.58);margin-top:5px;line-height:1.8">EN مبكرة خلال 24h<br>25–30 kcal/kg/day<br>بروتين: 1.5–2.0 g/kg/day<br>هدف ≥80%</div>
+          </div>
+        </div>
+        <div class="qg-panel"><div class="qg-title">🔄 STEP 4 · وثِّق وتابع</div>
+          <ul style="padding-right:13px;font-size:12px;color:rgba(255,255,255,.62);line-height:2.2"><li>سجِّل في EMR فوراً</li><li>أبلغ الطبيب المعالج</li><li>أبلغ فريق التمريض</li><li>سجِّل الكميات يومياً</li><li>أعِد التقييم أسبوعياً</li></ul>
+          <div style="background:rgba(245,158,11,.1);border:1px solid rgba(245,158,11,.18);border-radius:8px;padding:9px;margin-top:8px;font-size:11px"><span style="color:var(--g2);font-weight:700">⚠️</span> <span style="color:rgba(255,255,255,.55)">لا تحتسب سبب الإدخال ضمن الأمراض المصاحبة</span></div>
+        </div>
+      </div>
+      <div style="margin-top:14px;padding:11px 14px;background:rgba(255,255,255,.03);border-radius:var(--r12);display:flex;justify-content:space-between;flex-wrap:wrap;gap:7px;font-size:10.5px;color:rgba(255,255,255,.28);border:1px solid rgba(255,255,255,.05)">
+        <span>📞 اتصل بقسم التغذية فوراً عند mNUTRIC ≥5</span>
+        <span>✍️ Mujtaba Sabah, Nutritionist</span>
+        <span>📋 ASPEN/ESPEN/SCCM 2024</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div style="margin-bottom:3px;color:rgba(255,255,255,.25)">mNUTRIC Score Training Platform · Al-Kafeel Super Speciality Hospital</div>
+  <div>Prepared by: <strong>Mujtaba Sabah, Nutritionist</strong> · Clinical Nutrition Department</div>
+  <div style="margin-top:3px">ASPEN · ESPEN · SCCM Guidelines 2024–2026</div>
+</footer>
+</main>
+<script>
+/* ─── NAVIGATION ─── */
+const secMap={home:'sec-home',intro:'sec-intro',objectives:'sec-objectives',whatismnutric:'sec-whatismnutric',components:'sec-components',interpretation:'sec-interpretation',clinical:'sec-clinical',calculator:'sec-calculator',cases:'sec-cases',flowcharts:'sec-flowcharts',quiz:'sec-quiz',references:'sec-references',quickguide:'sec-quickguide'};
+
+function goTo(name){
+  document.querySelectorAll('.sec').forEach(s=>s.classList.remove('on'));
+  const el=document.getElementById(secMap[name]||'sec-home');
+  if(el){el.classList.add('on');window.scrollTo({top:0,behavior:'smooth'});}
+  document.querySelectorAll('.sb-item').forEach(i=>i.classList.remove('on'));
+  document.querySelectorAll('.tabbtn').forEach(t=>t.classList.remove('on'));
+  if(name==='quiz'&&!qReady)initQuiz();
+}
+
+/* ─── SIDEBAR ─── */
+let sbOn=true;
+function toggleSB(){
+  const sb=document.getElementById('sidebar'),m=document.getElementById('main');
+  if(window.innerWidth<=860){sb.classList.toggle('open');}
+  else{sbOn=!sbOn;sb.classList.toggle('off',!sbOn);m.classList.toggle('wide',!sbOn);}
+}
+
+/* ─── DARK ─── */
+let dark=false;
+function toggleDark(){
+  dark=!dark;
+  document.body.style.background=dark?'#04080f':'';
+  document.body.style.color=dark?'#e8edf5':'';
+  document.getElementById('dkBtn').textContent=dark?'☀️':'🌙';
+}
+
+/* ─── SCROLL PROGRESS ─── */
+window.addEventListener('scroll',()=>{
+  const h=document.documentElement.scrollHeight-window.innerHeight;
+  document.getElementById('rdProg').style.width=(window.scrollY/h*100)+'%';
+});
+
+/* ─── CALCULATOR ─── */
+const CS={age:null,apache:null,sofa:null,comorbid:null,hosp:null};
+
+function pick(field,idx,pts,prefix,max){
+  for(let i=0;i<max;i++){const e=document.getElementById(prefix+i);if(e)e.classList.remove('sel');}
+  const el=document.getElementById(prefix+idx);
+  if(el)el.classList.add('sel');
+  CS[field]=pts;
+  const cf=document.getElementById('cf-'+field);
+  if(cf)cf.classList.add('hit');
+  const cp=document.getElementById('cp-'+field);
+  if(cp){cp.textContent=pts;cp.className='cf-pts show cp'+Math.min(pts,3);}
+  const ck=document.getElementById('ck-'+field);
+  const lbl={age:'AGE',apache:'APACHE',sofa:'SOFA',comorbid:'COMORBID',hosp:'HOSP'};
+  if(ck){ck.textContent=lbl[field]+': '+pts;ck.classList.add('a');}
+  calcScore();
+}
+
+function calcScore(){
+  const {age,apache,sofa,comorbid,hosp}=CS;
+  if([age,apache,sofa,comorbid,hosp].some(v=>v===null))return;
+  const total=age+apache+sofa+comorbid+hosp;
+  const sn=document.getElementById('sNum');
+  sn.textContent=total;
+  sn.className='score-num v '+(total>=5?'high':'low');
+  const pin=document.getElementById('gPin');
+  pin.style.display='flex';
+  pin.style.left=(total/9*100)+'%';
+  pin.textContent=total;
+  const badge=document.getElementById('sBadge');
+  if(total>=5){badge.className='score-badge sb-h';badge.textContent='⚠️ HIGH RISK — خطر عالٍ';showRec('high');}
+  else{badge.className='score-badge sb-l';badge.textContent='✅ LOW RISK — خطر منخفض';showRec('low');}
+}
+
+function showRec(level){
+  const p=document.getElementById('recP'),c=document.getElementById('recC');
+  p.classList.add('show');
+  if(level==='high'){
+    c.innerHTML='<div class="rec-row"><div class="rec-dot"></div><span>ابدأ التغذية المعوية (EN) خلال <strong>24 ساعة</strong></span></div><div class="rec-row"><div class="rec-dot"></div><span>هدف الطاقة: <strong>25–30 kcal/kg/day</strong></span></div><div class="rec-row"><div class="rec-dot"></div><span>هدف البروتين: <strong>1.5–2.0 g/kg/day</strong></span></div><div class="rec-row"><div class="rec-dot"></div><span>استهدف <strong>≥80%</strong> من الاحتياجات اليومية</span></div><div class="rec-row"><div class="rec-dot"></div><span>راقب الجلوكوز كل 4–6h — هدف 140–180 mg/dL</span></div><div class="rec-row"><div class="rec-dot"></div><span>راقب الإلكتروليتات (K · PO4 · Mg) يومياً</span></div><div class="rec-row"><div class="rec-dot"></div><span>أعِد تقييم mNUTRIC أسبوعياً</span></div>';
+  } else {
+    c.innerHTML='<div class="rec-row"><div class="rec-dot"></div><span>ابدأ التغذية المعوية (EN) خلال <strong>24–48 ساعة</strong></span></div><div class="rec-row"><div class="rec-dot"></div><span>هدف الطاقة: <strong>20–25 kcal/kg/day</strong></span></div><div class="rec-row"><div class="rec-dot"></div><span>هدف البروتين: <strong>1.2–1.5 g/kg/day</strong></span></div><div class="rec-row"><div class="rec-dot"></div><span>تغذية معوية معيارية وفق بروتوكول ICU</span></div><div class="rec-row"><div class="rec-dot"></div><span>مراقبة روتينية لتحمّل التغذية</span></div><div class="rec-row"><div class="rec-dot"></div><span>أعِد تقييم mNUTRIC أسبوعياً</span></div>';
+  }
+}
+
+function resetCalc(){
+  Object.keys(CS).forEach(k=>CS[k]=null);
+  document.querySelectorAll('.ropt').forEach(o=>o.classList.remove('sel'));
+  document.querySelectorAll('.cf').forEach(f=>f.classList.remove('hit'));
+  document.querySelectorAll('.cf-pts').forEach(p=>{p.className='cf-pts';p.textContent='0';});
+  document.getElementById('sNum').className='score-num';
+  document.getElementById('sNum').textContent='—';
+  document.getElementById('gPin').style.display='none';
+  document.getElementById('sBadge').className='score-badge sb-p';
+  document.getElementById('sBadge').textContent='أدخل جميع البيانات';
+  document.getElementById('recP').classList.remove('show');
+  const lbl={age:'AGE',apache:'APACHE',sofa:'SOFA',comorbid:'COMORBID',hosp:'HOSP'};
+  Object.keys(lbl).forEach(k=>{const c=document.getElementById('ck-'+k);if(c){c.textContent=lbl[k]+': —';c.classList.remove('a');}});
+}
+
+/* ─── CASES ─── */
+const cData={
+  1:{correct:1,ok:'✅ ممتاز! 1+2+1+1+1 = 6. HIGH RISK. EN خلال 24h. هدف 25–30 kcal/kg/day وبروتين 1.5–2.0 g/kg/day.',ng:'❌ راجع: العمر 68 (50–74)=1 · APACHE 22 (20–27)=2 · SOFA 7 (6–9)=1 · 2 أمراض=1 · 2 أيام=1. المجموع = 6.'},
+  2:{correct:1,ok:'✅ صحيح! جميع المتغيرات = 0 نقطة. LOW RISK. تغذية معوية معيارية.',ng:'❌ 42 سنة (<50)=0 · APACHE 12 (<15)=0 · SOFA 4 (<6)=0 · لا أمراض=0 · دخول مباشر=0. المجموع = 0.'},
+  3:{correct:2,ok:'✅ ممتاز! 2+3+2+1+0 = 8. أعلى درجات الخطر. EN فور الاستقرار الهمودينامي.',ng:'❌ 79→2 + APACHE31→3 + SOFA12→2 + 3أمراض→1 + 0أيام→0 = 8.'},
+  4:{correct:1,ok:'✅ صحيح! 0+2+1+0+0 = 3. LOW RISK رغم شدة الرضح. ابدأ EN خلال 24–48h.',ng:'❌ <50=0 · APACHE25→2 · SOFA8→1 · لا أمراض=0 · دخول مباشر=0. المجموع = 3.'},
+  5:{correct:2,ok:'✅ ممتاز! 1+1+1+1+1 = 5. HIGH RISK. تعديل البروتين حسب وظيفة الكلى ضروري. (ASPEN/ESPEN 2023)',ng:'❌ 61→1 + APACHE18→1 + SOFA9→1 + 2أمراض→1 + 4أيام→1 = 5. HIGH RISK.'}
+};
+
+function toggleCase(n){
+  const b=document.getElementById('cb'+n),c=document.getElementById('cc'+n);
+  b.classList.toggle('open');c.classList.toggle('open');
+}
+
+function ansCase(n,idx,ok){
+  const correct=cData[n].correct;
+  document.querySelectorAll('#ag'+n+' .ans-btn').forEach((b,i)=>{
+    b.classList.add('dim');
+    if(i===correct)b.classList.add('correct');
+    else if(i===idx&&!ok)b.classList.add('wrong');
+  });
+  const fb=document.getElementById('fb'+n),st=document.getElementById('cst'+n);
+  fb.classList.add('show');
+  if(ok){
+    fb.className='fb fb-ok show';
+    fb.innerHTML='<div class="fb-title">✅ إجابة صحيحة!</div><div class="fb-text">'+cData[n].ok+'</div>';
+    if(st){st.textContent='✅ مكتمل';st.className='case-st cs-done';}
+  } else {
+    fb.className='fb fb-ng show';
+    fb.innerHTML='<div class="fb-title">❌ إجابة غير صحيحة</div><div class="fb-text">'+cData[n].ng+'</div>';
+    if(st){st.textContent='↺ راجع';st.className='case-st cs-try';}
+  }
+  const det=document.getElementById('det'+n);
+  if(det)det.style.display='block';
+}
+
+/* ─── FLOWCHART ─── */
+function tFlow(el){
+  el.classList.toggle('open');
+  const nx=el.nextElementSibling;
+  if(nx&&nx.classList.contains('flow-detail'))nx.classList.toggle('open');
+}
+
+/* ─── QUIZ ─── */
+let qReady=false;
+let QS={cur:0,score:0,ans:[]};
+const QD=[
+  {q:'ما هو الحد الفاصل للتصنيف HIGH RISK في mNUTRIC Score؟',opts:['≥3 نقاط','≥4 نقاط','≥5 نقاط','≥6 نقاط'],c:2,exp:'عتبة الخطر العالي هي ≥5 نقاط (من إجمالي 9). المرضى 5–9 يستفيدون أكثر من التغذية المكثفة المبكرة. (Heyland et al. JPEN 2016)'},
+  {q:'ما هو الحد الأقصى لنقاط APACHE II في mNUTRIC Score؟',opts:['1 نقطة','2 نقطة','3 نقاط','4 نقاط'],c:2,exp:'الحد الأقصى لـ APACHE II هو 3 نقاط (عند ≥28). هذا يجعله المتغير الأعلى وزناً في الأداة.'},
+  {q:'أي من التالي يُعدّ خطأً شائعاً عند حساب mNUTRIC Score؟',opts:['استخدام SOFA عند الدخول','احتساب الإنتان (سبب الإدخال) كمرض مصاحب','حساب أيام الإقامة قبل ICU','استخدام APACHE II من ملف الدخول'],c:1,exp:'الخطأ الشائع: احتساب سبب الإدخال الرئيسي ضمن الأمراض المصاحبة. يُحتسب فقط الأمراض المزمنة الموثقة مسبقاً.'},
+  {q:'ما الفرق الرئيسي بين NUTRIC وmNUTRIC Score؟',opts:['mNUTRIC لمرضى الأجنحة','mNUTRIC يحذف متغير IL-6','mNUTRIC يضيف متغير BMI','mNUTRIC له نطاق 0–12'],c:1,exp:'mNUTRIC يحذف IL-6 الذي لا يتوفر في معظم المستشفيات، مع الحفاظ على الدقة التنبؤية. (Heyland 2016)'},
+  {q:'وفق ASPEN/ESPEN 2024، ما هدف البروتين اليومي للمريض HIGH RISK؟',opts:['0.8–1.0 g/kg/day','1.0–1.2 g/kg/day','1.2–1.5 g/kg/day','1.5–2.0 g/kg/day'],c:3,exp:'للمرضى HIGH RISK: 1.5–2.0 g/kg/day لتعويض الضمور العضلي وتحسين الاستجابة المناعية.'},
+  {q:'متى يُعاد تقييم mNUTRIC Score في مريض مستقر؟',opts:['يومياً','كل 3 أيام','أسبوعياً','عند الخروج فقط'],c:2,exp:'يُوصى بإعادة التقييم أسبوعياً، أو فوراً عند: إنتان جديد، تغيّر SOFA ≥2، بدء الديالسيس، أو تدهور همودينامي.'},
+  {q:'مريض دخل المستشفى الاثنين ونُقل لـ ICU الجمعة. كم نقطة في متغير أيام الإقامة؟',opts:['0 نقطة','1 نقطة','2 نقطة','3 نقاط'],c:1,exp:'4 أيام = ≥2 يوم = 1 نقطة. القاعدة: 0–1 يوم=0؛ ≥2 أيام=1 نقطة.'},
+  {q:'ما التعريف العلمي الصحيح لـ mNUTRIC Score؟',opts:['أداة تشخيص سوء التغذية','أداة فحص الخطر التغذوي','أداة حساب احتياجات السعرات','أداة تشخيص الإنتان'],c:1,exp:'mNUTRIC هو أداة فحص الخطر التغذوي (Nutrition Risk Screening Tool). الفرق عن التشخيص: الفحص يحدد من يحتاج تدخلاً مكثفاً. (ESPEN 2023)'},
+  {q:'مريضة 79 سنة، APACHE II=31، SOFA=12، 3 أمراض مزمنة، دخول مباشر لـ ICU. ما مجموع النقاط؟',opts:['6 نقاط','7 نقاط','8 نقاط','9 نقاط'],c:2,exp:'79→2 + APACHE31→3 + SOFA12→2 + 3أمراض→1 + 0أيام→0 = 8. HIGH RISK (أعلى درجات الخطر).'},
+  {q:'عند وجود موانع حقيقية لـ EN في مريض HIGH RISK، ما التوصية وفق ASPEN/ESPEN؟',opts:['انتظر EN فقط','ابدأ PN مبكراً','سوائل وريدية فقط','لا تغذية لأسبوع'],c:1,exp:'عند موانع EN الحقيقية في HIGH RISK، توصي ASPEN/ESPEN ببدء PN مبكراً لتجنب العجز التغذوي. (ASPEN 2022, ESPEN 2023)'}
+];
+
+function initQuiz(){
+  qReady=true;
+  QS={cur:0,score:0,ans:new Array(QD.length).fill(null)};
+  document.getElementById('qTot').textContent=QD.length;
+  renderQ();
+}
+
+function renderQ(){
+  const q=QD[QS.cur];
+  document.getElementById('qNm').textContent='السؤال '+(QS.cur+1);
+  document.getElementById('qCur').textContent=QS.cur+1;
+  document.getElementById('qTxt').textContent=q.q;
+  document.getElementById('qPrg').style.width=((QS.cur+1)/QD.length*100)+'%';
+  const L=['A','B','C','D'],opts=document.getElementById('qOpts'),ans=QS.ans[QS.cur];
+  opts.innerHTML='';
+  q.opts.forEach((o,i)=>{
+    const d=document.createElement('div');d.className='qopt';
+    if(ans!==null){if(i===q.c)d.classList.add('qs');else if(i===ans&&ans!==q.c)d.classList.add('qw');else d.classList.add('qd');}
+    d.innerHTML='<div class="qopt-l">'+L[i]+'</div><span>'+o+'</span>';
+    if(ans===null)d.addEventListener('click',()=>selQ(i));
+    opts.appendChild(d);
+  });
+  const exp=document.getElementById('qExp');
+  if(ans!==null){exp.classList.add('show');document.getElementById('qExpTxt').textContent=q.exp;}
+  else exp.classList.remove('show');
+  document.getElementById('qPrev').disabled=QS.cur===0;
+  const nx=document.getElementById('qNext');
+  nx.disabled=ans===null;
+  if(QS.cur===QD.length-1&&ans!==null){nx.textContent='🏆 النتيجة';nx.disabled=false;}
+  else nx.textContent='التالي ←';
+}
+
+function selQ(i){
+  QS.ans[QS.cur]=i;
+  if(i===QD[QS.cur].c)QS.score++;
+  document.getElementById('qSc').textContent=QS.score;
+  renderQ();
+}
+
+function qNav(d){
+  if(d===1&&QS.cur===QD.length-1){showQRes();return;}
+  QS.cur=Math.max(0,Math.min(QD.length-1,QS.cur+d));renderQ();
+}
+
+function showQRes(){
+  document.getElementById('qWrap').style.display='none';
+  document.getElementById('qRes').style.display='block';
+  const s=QS.score,t=QD.length;
+  document.getElementById('qFinalSc').textContent=s+'/'+t;
+  document.getElementById('qFinalMsg').textContent=s>=9?'🏆 ممتاز! أتقنت mNUTRIC Score بالكامل. مؤهل للشهادة.':s>=7?'✅ جيد جداً! راجع الأسئلة التي أخطأت فيها.':s>=5?'📚 مقبول. راجع الأقسام النظرية قبل التطبيق.':'🔄 يحتاج مراجعة شاملة. راجع الحاسبة والحالات السريرية.';
+}
+
+function restartQuiz(){
+  document.getElementById('qWrap').style.display='block';
+  document.getElementById('qRes').style.display='none';
+  qReady=false;initQuiz();
+}
+
+initQuiz();
+</script>
+</body>
+</html>
